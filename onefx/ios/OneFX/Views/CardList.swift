@@ -51,6 +51,8 @@ struct CurrencyCard: View {
                         Text(currency.zh).font(.system(size: 13 * min(scale, 1.35))).foregroundStyle(Theme.muted)
                     }
                 }
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
                 .padding(.leading, 10)
                 .frame(maxHeight: .infinity)
                 .contentShape(.rect)

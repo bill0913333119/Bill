@@ -10,9 +10,7 @@ struct RateSnapshot: Codable, Equatable {
     var sourceURL: URL
 
     var updatedText: String {
-        updated.formatted(dateOnly
-            ? .dateTime.month(.defaultDigits).day()
-            : .dateTime.month(.defaultDigits).day().hour(.twoDigits(amPM: .omitted)).minute())
+        DayFormat.status(updated, timed: !dateOnly)
     }
 }
 
@@ -54,6 +52,15 @@ enum DayFormat {
         f.dateFormat = "yyyy-MM-dd"
         return f
     }()
+    /// 固定 24 小時制，避免 00:02 在 12 小時制裝置上顯示成 12:02
+    static func status(_ date: Date, timed: Bool, timeZone: TimeZone = .current) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = timeZone
+        f.dateFormat = timed ? "M/d HH:mm" : "M/d"
+        return f.string(from: date)
+    }
     static func string(_ date: Date) -> String { formatter.string(from: date) }
     static func date(_ text: String) -> Date? { formatter.date(from: text) }
 }

@@ -9,8 +9,8 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: node --test onefx/web/verify.cjs
   ios:
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 45
     defaults: { run: { working-directory: onefx/ios, shell: bash } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: 選擇模擬器
         run: |
           xcodebuild -version
@@ -32,7 +32,7 @@ jobs:
           P
       - name: 編譯並執行測試
         run: |
-          set -o pipefail
+          set -o pipefail; mkdir -p /tmp/shots
           xcodebuild test -project OneFX.xcodeproj -scheme OneFX -destination "id=$PHONE" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/test.log | grep -E "error:|warning: .*swift|Test Case|Executed|\*\*" || { grep -E "error:|failed" /tmp/test.log | sort -u | head -30 | sed 's/^/::error::/'; exit 1; }
           echo "::notice::$(grep -E 'Executed .* tests' /tmp/test.log | tail -1)"
       - name: 編譯實機 Release 版
@@ -51,6 +51,6 @@ jobs:
               xcrun simctl io "$id" screenshot "/tmp/shots/$name-$look.png"
             done
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with: { name: onefx-screenshots, path: /tmp/shots }

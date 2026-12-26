@@ -180,6 +180,8 @@ struct QuickBar: View {
                 }
             } label: {
                 Text("LINE 分享").foregroundStyle(Color(UIColor(hex: 0x04260F)))
+                    .fixedSize()
+                    .padding(.horizontal, 12)
                     .frame(maxWidth: .infinity, minHeight: 40).background(Theme.line, in: .rect(cornerRadius: 12))
             } primaryAction: { sendToLine() }
                 .layoutPriority(1)
