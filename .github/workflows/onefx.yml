@@ -14,8 +14,9 @@ jobs:
         with: { node-version: 22 }
       - run: node --test onefx/web/verify.cjs
   ios:
-    runs-on: macos-latest
-    timeout-minutes: 45
+    # arm64 的 macOS 機器經常缺額而無法排到，改用 Intel
+    runs-on: macos-15-intel
+    timeout-minutes: 60
     defaults: { run: { working-directory: onefx/ios, shell: bash } }
     steps:
       - uses: actions/checkout@v5
