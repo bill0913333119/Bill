@@ -1,0 +1,7 @@
+{
+  "name": "onefx",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": { "test": "node --test web/verify.cjs", "build": "python3 tools/build_data.py && python3 tools/build_web.py" }
+}
