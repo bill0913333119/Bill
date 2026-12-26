@@ -6,8 +6,9 @@ struct CardList: View {
 
     var body: some View {
         GeometryReader { geo in
-            let gap = min(12, max(5, geo.size.height * 0.013))
-            let height = max(46, geo.size.height / 6 - gap)
+            // 間距與高度取整數並向下捨去：List 會把每列的小數高度進位，六列累積後會超出畫面
+            let gap = (min(12, max(5, geo.size.height * 0.013)) / 2).rounded(.down) * 2
+            let height = max(46, (geo.size.height / 6).rounded(.down) - gap)
             List {
                 ForEach(model.prefs.codes, id: \.self) { code in
                     CurrencyCard(code: code, height: height) { sheet = .picker(code) }
