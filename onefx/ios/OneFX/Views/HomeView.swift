@@ -21,12 +21,13 @@ struct HomeView: View {
         GeometryReader { geo in
             let wide = geo.size.width > geo.size.height && geo.size.width >= 560
             let showsTrend = wide && geo.size.width >= 760 && geo.size.height >= 600
+            let short = geo.size.height < 420 // iPhone 橫向
             VStack(spacing: 0) {
-                header(showsTrendButton: !showsTrend)
-                StatusBar()
+                header(showsTrendButton: !showsTrend, iconHeight: short ? 38 : 44)
+                StatusBar(compact: short)
                 if wide {
                     HStack(spacing: 16) {
-                        CardList(sheet: $sheet).padding(.leading, 16).padding(.bottom, 8)
+                        CardList(sheet: $sheet).padding(.leading, 16).padding(.bottom, short ? 0 : 8)
                         VStack(spacing: 8) {
                             if showsTrend { TrendView().padding(.trailing, 16) } else { Spacer(minLength: 0) }
                             QuickBar().padding(.trailing, 16)
@@ -39,7 +40,7 @@ struct HomeView: View {
                 } else {
                     CardList(sheet: $sheet).padding(.horizontal, 16)
                     QuickBar().padding(.horizontal, 16).padding(.vertical, geo.size.height < 660 ? 5 : 8)
-                    Keypad(keyHeight: min(92, max(40, geo.size.height * 0.074)))
+                    Keypad(keyHeight: min(92, max(40, geo.size.height * (geo.size.height < 660 ? 0.063 : 0.074))))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
                         .background(Theme.pad.ignoresSafeArea(edges: [.bottom, .horizontal]))
@@ -64,16 +65,16 @@ struct HomeView: View {
         }
     }
 
-    private func header(showsTrendButton: Bool) -> some View {
+    private func header(showsTrendButton: Bool, iconHeight: CGFloat) -> some View {
         HStack(spacing: 0) {
             Text("一匯五").font(.system(size: 21, weight: .bold))
             Text("OneFX").font(.system(size: 14, weight: .medium)).opacity(0.75).padding(.leading, 6)
             Spacer()
-            if showsTrendButton { icon("chart.line.uptrend.xyaxis", "匯率走勢") { sheet = .trend } }
-            icon("bell", "到價通知") { sheet = .alerts }
-            icon("arrow.clockwise", "重新整理匯率") { Task { await model.refresh(manual: true) } }
+            if showsTrendButton { icon("chart.line.uptrend.xyaxis", "匯率走勢", iconHeight) { sheet = .trend } }
+            icon("bell", "到價通知", iconHeight) { sheet = .alerts }
+            icon("arrow.clockwise", "重新整理匯率", iconHeight) { Task { await model.refresh(manual: true) } }
                 .symbolEffect(.pulse, isActive: model.status == .loading)
-            icon("slider.horizontal.3", "設定") { sheet = .settings }
+            icon("slider.horizontal.3", "設定", iconHeight) { sheet = .settings }
         }
         .foregroundStyle(.white)
         .padding(.leading, 16)
@@ -82,9 +83,9 @@ struct HomeView: View {
         .background(Theme.navy.ignoresSafeArea(edges: [.top, .horizontal]))
     }
 
-    private func icon(_ name: String, _ label: String, action: @escaping () -> Void) -> some View {
+    private func icon(_ name: String, _ label: String, _ height: CGFloat, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: name).font(.system(size: 19, weight: .medium)).frame(width: 44, height: 44).contentShape(.rect)
+            Image(systemName: name).font(.system(size: 19, weight: .medium)).frame(width: 44, height: height).contentShape(.rect)
         }
         .accessibilityLabel(label)
     }
@@ -119,6 +120,7 @@ struct HomeView: View {
 }
 
 struct StatusBar: View {
+    var compact = false
     @Environment(ConverterViewModel.self) private var model
 
     private var healthy: Bool {
@@ -153,7 +155,7 @@ struct StatusBar: View {
         }
         .font(.system(size: 13))
         .padding(.horizontal, 16)
-        .padding(.vertical, 6)
+        .padding(.vertical, compact ? 2 : 6)
         .accessibilityElement(children: .contain)
     }
 }

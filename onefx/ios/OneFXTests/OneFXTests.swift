@@ -189,16 +189,21 @@ final class ServiceTests: XCTestCase {
 
 /// 以各種裝置尺寸實際繪製畫面；CI 會把圖片存成附件供人檢查
 @MainActor final class LayoutTests: XCTestCase {
+    private static func find<T: UIView>(_ type: T.Type, in view: UIView) -> T? {
+        (view as? T) ?? view.subviews.lazy.compactMap { find(type, in: $0) }.first
+    }
+
     func testScreensRender() async throws {
         var store = LocalStore()
         store.directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let model = ConverterViewModel(store: store)
         await model.refresh()
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        // 尺寸為扣除該裝置安全區域後的可用範圍
         let screens: [(String, CGSize, AnyView)] = [
-            ("ipad-landscape", CGSize(width: 1194, height: 834), AnyView(HomeView())),
-            ("iphone-landscape", CGSize(width: 852, height: 393), AnyView(HomeView())),
-            ("iphone-se", CGSize(width: 375, height: 667), AnyView(HomeView())),
+            ("ipad-landscape", CGSize(width: 1194, height: 790), AnyView(HomeView())),
+            ("iphone-landscape", CGSize(width: 734, height: 372), AnyView(HomeView())),
+            ("iphone-se", CGSize(width: 375, height: 647), AnyView(HomeView())),
             ("settings", CGSize(width: 393, height: 1500), AnyView(SettingsView())),
             ("alerts", CGSize(width: 393, height: 800), AnyView(AlertsView())),
             ("picker", CGSize(width: 393, height: 800), AnyView(CurrencyPicker(replacing: "EUR"))),
@@ -207,10 +212,17 @@ final class ServiceTests: XCTestCase {
         for (name, size, view) in screens {
             let window = UIWindow(windowScene: scene)
             window.frame = CGRect(origin: .zero, size: size)
-            window.rootViewController = UIHostingController(rootView: view.environment(model))
+            let controller = UIHostingController(rootView: view.environment(model))
+            controller.safeAreaRegions = []
+            window.rootViewController = controller
             window.isHidden = false
             window.layoutIfNeeded()
             try await Task.sleep(for: .seconds(1))
+            if name.hasPrefix("ip") {
+                let list = try XCTUnwrap(Self.find(UICollectionView.self, in: window), name)
+                XCTAssertEqual(list.numberOfItems(inSection: 0), 6)
+                XCTAssertLessThanOrEqual(list.contentSize.height, list.bounds.height + 1, "\(name)：六種貨幣必須同時完整顯示")
+            }
             let image = UIGraphicsImageRenderer(size: size).image { _ in window.drawHierarchy(in: window.bounds, afterScreenUpdates: true) }
             let png = try XCTUnwrap(image.pngData())
             XCTAssertGreaterThan(png.count, 10_000, name)
