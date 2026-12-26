@@ -1,0 +1,57 @@
+name: OneFX
+on:
+  pull_request:
+    paths: ['onefx/**', '.github/workflows/onefx.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node --test onefx/web/verify.cjs
+  ios:
+    # arm64 的 macOS 機器經常缺額而無法排到，改用 Intel
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    defaults: { run: { working-directory: onefx/ios, shell: bash } }
+    steps:
+      - uses: actions/checkout@v5
+      - name: 選擇模擬器
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available -j > /tmp/d.json
+          python3 - <<'P' >> "$GITHUB_ENV"
+          import json
+          d=[x for k,v in json.load(open('/tmp/d.json'))['devices'].items() if 'iOS' in k for x in v]
+          pick=lambda f:[x for x in d if f(x['name'])][-1]['udid']
+          print('PHONE='+pick(lambda n:n.startswith('iPhone') and 'Max' not in n and 'Plus' not in n))
+          print('PAD='+pick(lambda n:n.startswith('iPad')))
+          P
+      - name: 編譯並執行測試
+        run: |
+          set -o pipefail; mkdir -p /tmp/shots
+          xcodebuild test -project OneFX.xcodeproj -scheme OneFX -destination "id=$PHONE" -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/test.log | grep -E "error:|warning: .*swift|Test Case|Executed|\*\*" || { grep -E "error:|failed" /tmp/test.log | sort -u | head -30 | sed 's/^/::error::/'; exit 1; }
+          echo "::notice::$(grep -E 'Executed .* tests' /tmp/test.log | tail -1)"
+      - name: 編譯實機 Release 版
+        run: |
+          set -o pipefail
+          xcodebuild build -project OneFX.xcodeproj -scheme OneFX -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO 2>&1 | tail -5
+      - name: iPhone 與 iPad 截圖
+        run: |
+          mkdir -p /tmp/shots; APP=/tmp/dd/Build/Products/Debug-iphonesimulator/OneFX.app
+          for pair in "iphone:$PHONE" "ipad:$PAD"; do
+            name=${pair%%:*}; id=${pair##*:}
+            xcrun simctl boot "$id" || true; xcrun simctl bootstatus "$id"
+            for look in light dark; do
+              xcrun simctl ui "$id" appearance $look
+              xcrun simctl install "$id" "$APP"; xcrun simctl launch --terminate-running-process "$id" com.onefx.app; sleep 15
+              xcrun simctl io "$id" screenshot "/tmp/shots/$name-$look.png"
+            done
+          done
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: onefx-screenshots, path: /tmp/shots }

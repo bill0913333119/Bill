@@ -1,0 +1,1772 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="一匯五">
+<!--CONTENT-->
+<title>一匯五 OneFX</title>
+<meta name="claude:search" content="一匯五 OneFX 多國貨幣匯率換算工具。輸入一種貨幣的金額，另外五種立即同步換算。深海軍藍與翡翠綠的金融 App 介面，附計算機鍵盤、走勢圖、手續費試算與自訂匯率。Currency converter calculator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;--navy:#0b1f3f;--em:#0fa672;
+--bg:light-dark(#ffffff,#071326);--ink:light-dark(#0b1f3f,#f2f6fc);--mute:light-dark(#53617a,#9fb0ca);--card:light-dark(#f3f5f9,#10223f);--on:light-dark(#e6f7f0,#0d3338);
+--line:light-dark(#d9dfe9,#22385c);--key:light-dark(#ffffff,#1b3156);--keyop:light-dark(#dbe3ef,#2a4675);--pad:light-dark(#e9edf4,#0b1a33);--emt:light-dark(#047852,#3fd9a2);--red:light-dark(#c42b32,#ff8a8a);--warn:light-dark(#8a5200,#ffc766)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--em);outline-offset:1px}
+[hidden]{display:none!important}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.app{height:100%;display:grid;grid-template:"h" auto "s" auto "c" minmax(0,1fr) "t" auto "k" auto/minmax(0,1fr)}
+.app>*{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{grid-area:h;background:var(--navy);color:#fff;display:flex;align-items:center;gap:2px;padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:4px;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+h1{font-size:21px;font-weight:700;flex:1;letter-spacing:.02em;white-space:nowrap}h1 small{font-size:14px;font-weight:500;opacity:.75;margin-left:6px;letter-spacing:0}
+header button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}header button:active{background:#ffffff22}
+.spin svg{animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.st{grid-area:s;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);padding-block:7px;white-space:nowrap}
+.st b{font-weight:600;color:var(--emt)}.st.off b{color:var(--warn)}.st p{overflow:hidden;text-overflow:ellipsis;flex:1}.st a{color:inherit}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--em);flex:none}.st.off i{background:#e79a1f}
+.mode{padding:2px;flex:none}.mode button{height:28px;padding-inline:9px;font-size:13px}.row.bank input:not([type=checkbox]){width:96px}
+.st span{flex:none;background:var(--on);color:var(--emt);border-radius:6px;padding:1px 7px}
+.cw{grid-area:c;container-type:size;overflow-y:auto;overscroll-behavior:contain}
+ul{list-style:none;padding:0}
+#cards{display:grid;grid-auto-rows:minmax(46px,1fr);gap:clamp(5px,1.3cqh,12px);height:100%;min-height:305px;padding-block:2px}
+#cards li{display:flex;align-items:stretch;background:var(--card);border-radius:16px;border:2px solid transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#cards li.on{background:var(--on);border-color:var(--em)}
+#cards li.drag{position:relative;z-index:3;box-shadow:0 12px 30px #0b1f3f55;opacity:.96}
+.cur{display:flex;align-items:center;gap:8px;padding-left:10px;text-align:left;flex:none}
+.flag{font-size:clamp(28px,7.2cqh,46px);line-height:1}
+.cur strong{display:block;font-size:clamp(17px,3.9cqh,26px);line-height:1.15}.cur strong svg{display:inline;width:12px;height:12px;margin-left:3px;opacity:.55;stroke-width:3}
+.cur em{font-style:normal;font-size:clamp(13px,2.8cqh,18px);color:var(--mute);white-space:nowrap;display:block;max-width:8.2em;overflow:hidden;text-overflow:ellipsis}
+.val{flex:1;text-align:right;padding-left:4px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.amt{font-size:clamp(25px,7cqh,46px);line-height:1.12;font-weight:650;white-space:nowrap;letter-spacing:-.01em;height:1.12em}.amt>span{display:inline-block;transform-origin:right}
+.sub{font-size:clamp(13px,2.7cqh,17px);color:var(--mute);white-space:nowrap;line-height:1.3;display:flex;justify-content:flex-end;gap:5px}.sub span:first-child{overflow:hidden;text-overflow:ellipsis}
+.up{color:var(--red)}.down{color:var(--emt)}
+.sub span:empty{display:none}
+.copy{width:40px;flex:none;display:grid;place-items:center;color:var(--mute)}.copy svg{width:19px;height:19px}
+.quick{grid-area:t;display:flex;gap:8px;padding-block:8px}
+.quick button{flex:1;height:40px;border-radius:12px;background:var(--card);font-weight:600;font-size:16px;white-space:nowrap}
+.quick .line{background:#06c755;color:#04260f;flex:1.5}
+.pad{grid-area:k;background:var(--pad);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding-top:9px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));grid-auto-rows:clamp(46px,7.2vh,88px)}
+.pad button{background:var(--key);border-radius:13px;font-size:clamp(24px,3.4vh,36px);font-weight:500;box-shadow:0 1px 0 light-dark(#b9c4d6,#050d1b);display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pad button:active{filter:brightness(.88)}.pad .o{background:var(--keyop)}.pad .ac{background:light-dark(#0b1f3f,#4468a4);color:#fff;font-size:21px;font-weight:650}.pad .eq{background:var(--em);color:#03251a;font-weight:700}
+.side{display:none}
+@media(min-aspect-ratio:1/1) and (min-width:600px){
+.app{grid-template:"h h" auto "s s" auto "c r" minmax(0,1fr) "c t" auto "c k" auto/minmax(0,1.08fr) minmax(0,1fr);max-width:1500px;margin-inline:auto}
+.cw{padding-right:8px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}.quick,.side{padding-left:8px}.pad{margin-left:8px;border-radius:18px 0 0 0;padding-left:12px}
+.side{grid-area:r}.pad{grid-auto-rows:clamp(44px,8.6vh,84px)}}
+@media(min-aspect-ratio:1/1) and (min-width:760px) and (min-height:640px){.side{display:flex;flex-direction:column}#btnTrend{display:none}}
+@media(max-height:720px) and (max-aspect-ratio:1/1){.pad{grid-auto-rows:clamp(40px,6.3vh,60px);gap:6px}.quick{padding-block:5px}}
+dialog[data-v=picker]{height:88%}
+@media(min-aspect-ratio:1/1) and (max-height:430px){.st{padding-block:3px}.quick{padding-block:5px}.quick button{height:38px}}
+.tr{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.tr .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.tr .top strong{font-size:24px}.tr .top em{font-style:normal;font-weight:600}
+.seg{display:flex;background:var(--card);border-radius:11px;padding:3px}.seg button{flex:1;height:38px;border-radius:9px;font-size:15px;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:600}
+.tr svg.c{width:100%;flex:1;min-height:110px;display:block;touch-action:pan-y}.tr p{font-size:13px;color:var(--mute)}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(100%,560px);max-width:none;max-height:88%;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#04102299}
+@media(min-width:600px){dialog{margin:auto;border-radius:22px}}
+.dh{display:flex;align-items:center;padding:10px 8px 6px 20px;flex:none}.dh h2{font-size:20px;flex:1}.dh button{height:44px;padding-inline:14px;font-weight:600;color:var(--emt)}
+.db{overflow-y:auto;padding:6px 20px max(24px,env(safe-area-inset-bottom,0px));flex:1;min-height:0}
+.search{width:calc(100% - 40px);margin:0 20px 8px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding-inline:14px;flex:none}
+.pk li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.pk .go{flex:1;display:flex;gap:12px;align-items:center;text-align:left;min-height:58px}.pk .f{font-size:28px;line-height:1}.pk small{display:block;color:var(--mute);font-size:14px}
+.star{width:46px;height:46px;display:grid;place-items:center;color:var(--mute)}.star.on{color:#d99a00}.star.on svg{fill:currentColor}
+h3{font-size:15px;margin:20px 0 6px;color:var(--mute);font-weight:600}.row{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line)}.row>label,.row>span:first-child{flex:1}
+.row input:not([type=checkbox]),.row select{width:128px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding-inline:10px;text-align:right}.row select{text-align:left}
+.row input[type=checkbox]{width:26px;height:26px;accent-color:var(--em)}
+.note{font-size:14px;color:var(--mute);margin-block:8px}.note a{color:var(--emt)}
+.big{display:grid;place-items:center;width:100%;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;margin-top:10px;text-decoration:none}.big.g{background:#06c755;color:#04260f}.del{color:var(--red);height:44px;padding-inline:8px}
+pre{white-space:pre-wrap;font:inherit;background:var(--card);border-radius:14px;padding:14px;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);background:var(--navy);color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:11px 18px;font-size:15px;z-index:9;max-width:92vw;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.spin svg{animation:none}}
+</style>
+<div class="app">
+<header><h1>一匯五<small>OneFX</small></h1>
+<button id="btnTrend" aria-label="匯率走勢"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg></button>
+<button id="btnAlert" aria-label="到價通知"><svg class="i" viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9M10 20a2.2 2.2 0 004 0"/></svg></button>
+<button id="btnRefresh" aria-label="重新整理匯率"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.3M20 4v7h-7"/></svg></button>
+<button id="btnSet" aria-label="設定"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
+<div class="st" id="status" role="status"></div>
+<div class="cw"><ul id="cards" aria-label="六種貨幣"></ul></div>
+<div class="side"><div class="tr" id="trendSide"></div></div>
+<div class="quick" id="quick"></div>
+<div class="pad" id="pad" aria-label="數字鍵盤"></div>
+</div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT"></h2><button id="dlgX">完成</button></div><input class="search" id="q" type="search" placeholder="搜尋國家、幣別、英文或代碼" aria-label="搜尋貨幣" autocomplete="off"><div class="db" id="dlgB"></div></dialog>
+<div id="toast" role="alert" hidden></div>
+<script>
+/* 由 tools/build_data.py 產生，請勿手動修改 */
+const CURRENCIES = [
+{
+"code": "TWD",
+"flag": "🇹🇼",
+"zh": "新台幣",
+"places": "台灣",
+"en": "New Taiwan Dollar",
+"countries": "Taiwan"
+},
+{
+"code": "USD",
+"flag": "🇺🇸",
+"zh": "美元",
+"places": "美國 美金",
+"en": "US Dollar",
+"countries": "United States"
+},
+{
+"code": "JPY",
+"flag": "🇯🇵",
+"zh": "日圓",
+"places": "日本 日幣",
+"en": "Japanese Yen",
+"countries": "Japan"
+},
+{
+"code": "CNY",
+"flag": "🇨🇳",
+"zh": "人民幣",
+"places": "中國 大陸",
+"en": "Chinese Yuan Renminbi",
+"countries": "China"
+},
+{
+"code": "SGD",
+"flag": "🇸🇬",
+"zh": "新加坡幣",
+"places": "新加坡 新幣",
+"en": "Singapore Dollar",
+"countries": "Singapore"
+},
+{
+"code": "EUR",
+"flag": "🇪🇺",
+"zh": "歐元",
+"places": "歐元區 德國 法國 義大利 西班牙 荷蘭 比利時 奧地利 希臘 葡萄牙 愛爾蘭 芬蘭 克羅埃西亞",
+"en": "Euro",
+"countries": "Eurozone Germany France Italy Spain Netherlands Belgium Austria Greece Portugal Ireland Finland Croatia"
+},
+{
+"code": "HKD",
+"flag": "🇭🇰",
+"zh": "港幣",
+"places": "香港",
+"en": "Hong Kong Dollar",
+"countries": "Hong Kong"
+},
+{
+"code": "KRW",
+"flag": "🇰🇷",
+"zh": "韓元",
+"places": "南韓 韓國 韓幣",
+"en": "South Korean Won",
+"countries": "South Korea"
+},
+{
+"code": "GBP",
+"flag": "🇬🇧",
+"zh": "英鎊",
+"places": "英國",
+"en": "British Pound",
+"countries": "United Kingdom"
+},
+{
+"code": "AUD",
+"flag": "🇦🇺",
+"zh": "澳幣",
+"places": "澳洲 澳大利亞",
+"en": "Australian Dollar",
+"countries": "Australia"
+},
+{
+"code": "CAD",
+"flag": "🇨🇦",
+"zh": "加拿大幣",
+"places": "加拿大 加幣",
+"en": "Canadian Dollar",
+"countries": "Canada"
+},
+{
+"code": "CHF",
+"flag": "🇨🇭",
+"zh": "瑞士法郎",
+"places": "瑞士 列支敦斯登",
+"en": "Swiss Franc",
+"countries": "Switzerland Liechtenstein"
+},
+{
+"code": "NZD",
+"flag": "🇳🇿",
+"zh": "紐西蘭幣",
+"places": "紐西蘭 紐幣",
+"en": "New Zealand Dollar",
+"countries": "New Zealand"
+},
+{
+"code": "THB",
+"flag": "🇹🇭",
+"zh": "泰銖",
+"places": "泰國 泰幣",
+"en": "Thai Baht",
+"countries": "Thailand"
+},
+{
+"code": "VND",
+"flag": "🇻🇳",
+"zh": "越南盾",
+"places": "越南",
+"en": "Vietnamese Dong",
+"countries": "Vietnam"
+},
+{
+"code": "MYR",
+"flag": "🇲🇾",
+"zh": "馬來西亞令吉",
+"places": "馬來西亞 馬幣",
+"en": "Malaysian Ringgit",
+"countries": "Malaysia"
+},
+{
+"code": "PHP",
+"flag": "🇵🇭",
+"zh": "菲律賓披索",
+"places": "菲律賓 菲幣",
+"en": "Philippine Peso",
+"countries": "Philippines"
+},
+{
+"code": "IDR",
+"flag": "🇮🇩",
+"zh": "印尼盾",
+"places": "印尼 印度尼西亞",
+"en": "Indonesian Rupiah",
+"countries": "Indonesia"
+},
+{
+"code": "INR",
+"flag": "🇮🇳",
+"zh": "印度盧比",
+"places": "印度",
+"en": "Indian Rupee",
+"countries": "India"
+},
+{
+"code": "MOP",
+"flag": "🇲🇴",
+"zh": "澳門幣",
+"places": "澳門",
+"en": "Macanese Pataca",
+"countries": "Macau"
+},
+{
+"code": "KHR",
+"flag": "🇰🇭",
+"zh": "柬埔寨瑞爾",
+"places": "柬埔寨",
+"en": "Cambodian Riel",
+"countries": "Cambodia"
+},
+{
+"code": "LAK",
+"flag": "🇱🇦",
+"zh": "寮國基普",
+"places": "寮國 老撾",
+"en": "Lao Kip",
+"countries": "Laos"
+},
+{
+"code": "MMK",
+"flag": "🇲🇲",
+"zh": "緬甸元",
+"places": "緬甸",
+"en": "Myanmar Kyat",
+"countries": "Myanmar Burma"
+},
+{
+"code": "BND",
+"flag": "🇧🇳",
+"zh": "汶萊幣",
+"places": "汶萊",
+"en": "Brunei Dollar",
+"countries": "Brunei"
+},
+{
+"code": "MNT",
+"flag": "🇲🇳",
+"zh": "蒙古圖格里克",
+"places": "蒙古",
+"en": "Mongolian Tugrik",
+"countries": "Mongolia"
+},
+{
+"code": "NPR",
+"flag": "🇳🇵",
+"zh": "尼泊爾盧比",
+"places": "尼泊爾",
+"en": "Nepalese Rupee",
+"countries": "Nepal"
+},
+{
+"code": "BTN",
+"flag": "🇧🇹",
+"zh": "不丹努爾特魯姆",
+"places": "不丹",
+"en": "Bhutanese Ngultrum",
+"countries": "Bhutan"
+},
+{
+"code": "BDT",
+"flag": "🇧🇩",
+"zh": "孟加拉塔卡",
+"places": "孟加拉",
+"en": "Bangladeshi Taka",
+"countries": "Bangladesh"
+},
+{
+"code": "LKR",
+"flag": "🇱🇰",
+"zh": "斯里蘭卡盧比",
+"places": "斯里蘭卡",
+"en": "Sri Lankan Rupee",
+"countries": "Sri Lanka"
+},
+{
+"code": "PKR",
+"flag": "🇵🇰",
+"zh": "巴基斯坦盧比",
+"places": "巴基斯坦",
+"en": "Pakistani Rupee",
+"countries": "Pakistan"
+},
+{
+"code": "MVR",
+"flag": "🇲🇻",
+"zh": "馬爾地夫拉菲亞",
+"places": "馬爾地夫",
+"en": "Maldivian Rufiyaa",
+"countries": "Maldives"
+},
+{
+"code": "AFN",
+"flag": "🇦🇫",
+"zh": "阿富汗尼",
+"places": "阿富汗",
+"en": "Afghan Afghani",
+"countries": "Afghanistan"
+},
+{
+"code": "KZT",
+"flag": "🇰🇿",
+"zh": "哈薩克堅戈",
+"places": "哈薩克",
+"en": "Kazakhstani Tenge",
+"countries": "Kazakhstan"
+},
+{
+"code": "KGS",
+"flag": "🇰🇬",
+"zh": "吉爾吉斯索姆",
+"places": "吉爾吉斯",
+"en": "Kyrgyzstani Som",
+"countries": "Kyrgyzstan"
+},
+{
+"code": "UZS",
+"flag": "🇺🇿",
+"zh": "烏茲別克索姆",
+"places": "烏茲別克",
+"en": "Uzbekistani Som",
+"countries": "Uzbekistan"
+},
+{
+"code": "TJS",
+"flag": "🇹🇯",
+"zh": "塔吉克索莫尼",
+"places": "塔吉克",
+"en": "Tajikistani Somoni",
+"countries": "Tajikistan"
+},
+{
+"code": "TMT",
+"flag": "🇹🇲",
+"zh": "土庫曼馬納特",
+"places": "土庫曼",
+"en": "Turkmenistani Manat",
+"countries": "Turkmenistan"
+},
+{
+"code": "AED",
+"flag": "🇦🇪",
+"zh": "阿聯迪拉姆",
+"places": "阿拉伯聯合大公國 杜拜 阿聯酋",
+"en": "UAE Dirham",
+"countries": "United Arab Emirates Dubai"
+},
+{
+"code": "SAR",
+"flag": "🇸🇦",
+"zh": "沙烏地里亞爾",
+"places": "沙烏地阿拉伯",
+"en": "Saudi Riyal",
+"countries": "Saudi Arabia"
+},
+{
+"code": "QAR",
+"flag": "🇶🇦",
+"zh": "卡達里亞爾",
+"places": "卡達",
+"en": "Qatari Riyal",
+"countries": "Qatar"
+},
+{
+"code": "KWD",
+"flag": "🇰🇼",
+"zh": "科威特第納爾",
+"places": "科威特",
+"en": "Kuwaiti Dinar",
+"countries": "Kuwait"
+},
+{
+"code": "BHD",
+"flag": "🇧🇭",
+"zh": "巴林第納爾",
+"places": "巴林",
+"en": "Bahraini Dinar",
+"countries": "Bahrain"
+},
+{
+"code": "OMR",
+"flag": "🇴🇲",
+"zh": "阿曼里亞爾",
+"places": "阿曼",
+"en": "Omani Rial",
+"countries": "Oman"
+},
+{
+"code": "JOD",
+"flag": "🇯🇴",
+"zh": "約旦第納爾",
+"places": "約旦",
+"en": "Jordanian Dinar",
+"countries": "Jordan"
+},
+{
+"code": "ILS",
+"flag": "🇮🇱",
+"zh": "以色列新謝克爾",
+"places": "以色列",
+"en": "Israeli New Shekel",
+"countries": "Israel"
+},
+{
+"code": "LBP",
+"flag": "🇱🇧",
+"zh": "黎巴嫩鎊",
+"places": "黎巴嫩",
+"en": "Lebanese Pound",
+"countries": "Lebanon"
+},
+{
+"code": "IQD",
+"flag": "🇮🇶",
+"zh": "伊拉克第納爾",
+"places": "伊拉克",
+"en": "Iraqi Dinar",
+"countries": "Iraq"
+},
+{
+"code": "IRR",
+"flag": "🇮🇷",
+"zh": "伊朗里亞爾",
+"places": "伊朗",
+"en": "Iranian Rial",
+"countries": "Iran"
+},
+{
+"code": "SYP",
+"flag": "🇸🇾",
+"zh": "敘利亞鎊",
+"places": "敘利亞",
+"en": "Syrian Pound",
+"countries": "Syria"
+},
+{
+"code": "YER",
+"flag": "🇾🇪",
+"zh": "葉門里亞爾",
+"places": "葉門",
+"en": "Yemeni Rial",
+"countries": "Yemen"
+},
+{
+"code": "TRY",
+"flag": "🇹🇷",
+"zh": "土耳其里拉",
+"places": "土耳其",
+"en": "Turkish Lira",
+"countries": "Turkey Türkiye"
+},
+{
+"code": "GEL",
+"flag": "🇬🇪",
+"zh": "喬治亞拉里",
+"places": "喬治亞",
+"en": "Georgian Lari",
+"countries": "Georgia"
+},
+{
+"code": "AMD",
+"flag": "🇦🇲",
+"zh": "亞美尼亞德拉姆",
+"places": "亞美尼亞",
+"en": "Armenian Dram",
+"countries": "Armenia"
+},
+{
+"code": "AZN",
+"flag": "🇦🇿",
+"zh": "亞塞拜然馬納特",
+"places": "亞塞拜然",
+"en": "Azerbaijani Manat",
+"countries": "Azerbaijan"
+},
+{
+"code": "SEK",
+"flag": "🇸🇪",
+"zh": "瑞典克朗",
+"places": "瑞典",
+"en": "Swedish Krona",
+"countries": "Sweden"
+},
+{
+"code": "NOK",
+"flag": "🇳🇴",
+"zh": "挪威克朗",
+"places": "挪威",
+"en": "Norwegian Krone",
+"countries": "Norway"
+},
+{
+"code": "DKK",
+"flag": "🇩🇰",
+"zh": "丹麥克朗",
+"places": "丹麥 格陵蘭 法羅群島",
+"en": "Danish Krone",
+"countries": "Denmark Greenland Faroe Islands"
+},
+{
+"code": "ISK",
+"flag": "🇮🇸",
+"zh": "冰島克朗",
+"places": "冰島",
+"en": "Icelandic Krona",
+"countries": "Iceland"
+},
+{
+"code": "CZK",
+"flag": "🇨🇿",
+"zh": "捷克克朗",
+"places": "捷克",
+"en": "Czech Koruna",
+"countries": "Czechia"
+},
+{
+"code": "PLN",
+"flag": "🇵🇱",
+"zh": "波蘭茲羅提",
+"places": "波蘭",
+"en": "Polish Zloty",
+"countries": "Poland"
+},
+{
+"code": "HUF",
+"flag": "🇭🇺",
+"zh": "匈牙利福林",
+"places": "匈牙利",
+"en": "Hungarian Forint",
+"countries": "Hungary"
+},
+{
+"code": "RON",
+"flag": "🇷🇴",
+"zh": "羅馬尼亞列伊",
+"places": "羅馬尼亞",
+"en": "Romanian Leu",
+"countries": "Romania"
+},
+{
+"code": "RSD",
+"flag": "🇷🇸",
+"zh": "塞爾維亞第納爾",
+"places": "塞爾維亞",
+"en": "Serbian Dinar",
+"countries": "Serbia"
+},
+{
+"code": "BAM",
+"flag": "🇧🇦",
+"zh": "波士尼亞馬克",
+"places": "波士尼亞與赫塞哥維納",
+"en": "Bosnia Convertible Mark",
+"countries": "Bosnia and Herzegovina"
+},
+{
+"code": "MKD",
+"flag": "🇲🇰",
+"zh": "北馬其頓第納爾",
+"places": "北馬其頓",
+"en": "Macedonian Denar",
+"countries": "North Macedonia"
+},
+{
+"code": "ALL",
+"flag": "🇦🇱",
+"zh": "阿爾巴尼亞列克",
+"places": "阿爾巴尼亞",
+"en": "Albanian Lek",
+"countries": "Albania"
+},
+{
+"code": "MDL",
+"flag": "🇲🇩",
+"zh": "摩爾多瓦列伊",
+"places": "摩爾多瓦",
+"en": "Moldovan Leu",
+"countries": "Moldova"
+},
+{
+"code": "UAH",
+"flag": "🇺🇦",
+"zh": "烏克蘭格里夫納",
+"places": "烏克蘭",
+"en": "Ukrainian Hryvnia",
+"countries": "Ukraine"
+},
+{
+"code": "BYN",
+"flag": "🇧🇾",
+"zh": "白俄羅斯盧布",
+"places": "白俄羅斯",
+"en": "Belarusian Ruble",
+"countries": "Belarus"
+},
+{
+"code": "RUB",
+"flag": "🇷🇺",
+"zh": "俄羅斯盧布",
+"places": "俄羅斯",
+"en": "Russian Ruble",
+"countries": "Russia"
+},
+{
+"code": "GIP",
+"flag": "🇬🇮",
+"zh": "直布羅陀鎊",
+"places": "直布羅陀",
+"en": "Gibraltar Pound",
+"countries": "Gibraltar"
+},
+{
+"code": "MXN",
+"flag": "🇲🇽",
+"zh": "墨西哥披索",
+"places": "墨西哥",
+"en": "Mexican Peso",
+"countries": "Mexico"
+},
+{
+"code": "BRL",
+"flag": "🇧🇷",
+"zh": "巴西雷亞爾",
+"places": "巴西",
+"en": "Brazilian Real",
+"countries": "Brazil"
+},
+{
+"code": "ARS",
+"flag": "🇦🇷",
+"zh": "阿根廷披索",
+"places": "阿根廷",
+"en": "Argentine Peso",
+"countries": "Argentina"
+},
+{
+"code": "CLP",
+"flag": "🇨🇱",
+"zh": "智利披索",
+"places": "智利",
+"en": "Chilean Peso",
+"countries": "Chile"
+},
+{
+"code": "COP",
+"flag": "🇨🇴",
+"zh": "哥倫比亞披索",
+"places": "哥倫比亞",
+"en": "Colombian Peso",
+"countries": "Colombia"
+},
+{
+"code": "PEN",
+"flag": "🇵🇪",
+"zh": "秘魯索爾",
+"places": "秘魯",
+"en": "Peruvian Sol",
+"countries": "Peru"
+},
+{
+"code": "UYU",
+"flag": "🇺🇾",
+"zh": "烏拉圭披索",
+"places": "烏拉圭",
+"en": "Uruguayan Peso",
+"countries": "Uruguay"
+},
+{
+"code": "PYG",
+"flag": "🇵🇾",
+"zh": "巴拉圭瓜拉尼",
+"places": "巴拉圭",
+"en": "Paraguayan Guarani",
+"countries": "Paraguay"
+},
+{
+"code": "BOB",
+"flag": "🇧🇴",
+"zh": "玻利維亞諾",
+"places": "玻利維亞",
+"en": "Bolivian Boliviano",
+"countries": "Bolivia"
+},
+{
+"code": "VES",
+"flag": "🇻🇪",
+"zh": "委內瑞拉玻利瓦",
+"places": "委內瑞拉",
+"en": "Venezuelan Bolívar",
+"countries": "Venezuela"
+},
+{
+"code": "GYD",
+"flag": "🇬🇾",
+"zh": "蓋亞那幣",
+"places": "蓋亞那",
+"en": "Guyanese Dollar",
+"countries": "Guyana"
+},
+{
+"code": "SRD",
+"flag": "🇸🇷",
+"zh": "蘇利南幣",
+"places": "蘇利南",
+"en": "Surinamese Dollar",
+"countries": "Suriname"
+},
+{
+"code": "FKP",
+"flag": "🇫🇰",
+"zh": "福克蘭群島鎊",
+"places": "福克蘭群島",
+"en": "Falkland Islands Pound",
+"countries": "Falkland Islands"
+},
+{
+"code": "CRC",
+"flag": "🇨🇷",
+"zh": "哥斯大黎加科朗",
+"places": "哥斯大黎加",
+"en": "Costa Rican Colón",
+"countries": "Costa Rica"
+},
+{
+"code": "GTQ",
+"flag": "🇬🇹",
+"zh": "瓜地馬拉格查爾",
+"places": "瓜地馬拉",
+"en": "Guatemalan Quetzal",
+"countries": "Guatemala"
+},
+{
+"code": "HNL",
+"flag": "🇭🇳",
+"zh": "宏都拉斯倫皮拉",
+"places": "宏都拉斯",
+"en": "Honduran Lempira",
+"countries": "Honduras"
+},
+{
+"code": "NIO",
+"flag": "🇳🇮",
+"zh": "尼加拉瓜科多巴",
+"places": "尼加拉瓜",
+"en": "Nicaraguan Córdoba",
+"countries": "Nicaragua"
+},
+{
+"code": "PAB",
+"flag": "🇵🇦",
+"zh": "巴拿馬巴波亞",
+"places": "巴拿馬",
+"en": "Panamanian Balboa",
+"countries": "Panama"
+},
+{
+"code": "BZD",
+"flag": "🇧🇿",
+"zh": "貝里斯幣",
+"places": "貝里斯",
+"en": "Belize Dollar",
+"countries": "Belize"
+},
+{
+"code": "DOP",
+"flag": "🇩🇴",
+"zh": "多明尼加披索",
+"places": "多明尼加",
+"en": "Dominican Peso",
+"countries": "Dominican Republic"
+},
+{
+"code": "CUP",
+"flag": "🇨🇺",
+"zh": "古巴披索",
+"places": "古巴",
+"en": "Cuban Peso",
+"countries": "Cuba"
+},
+{
+"code": "JMD",
+"flag": "🇯🇲",
+"zh": "牙買加幣",
+"places": "牙買加",
+"en": "Jamaican Dollar",
+"countries": "Jamaica"
+},
+{
+"code": "HTG",
+"flag": "🇭🇹",
+"zh": "海地古德",
+"places": "海地",
+"en": "Haitian Gourde",
+"countries": "Haiti"
+},
+{
+"code": "TTD",
+"flag": "🇹🇹",
+"zh": "千里達及托巴哥幣",
+"places": "千里達及托巴哥",
+"en": "Trinidad and Tobago Dollar",
+"countries": "Trinidad and Tobago"
+},
+{
+"code": "BBD",
+"flag": "🇧🇧",
+"zh": "巴貝多幣",
+"places": "巴貝多",
+"en": "Barbadian Dollar",
+"countries": "Barbados"
+},
+{
+"code": "BSD",
+"flag": "🇧🇸",
+"zh": "巴哈馬幣",
+"places": "巴哈馬",
+"en": "Bahamian Dollar",
+"countries": "Bahamas"
+},
+{
+"code": "BMD",
+"flag": "🇧🇲",
+"zh": "百慕達幣",
+"places": "百慕達",
+"en": "Bermudian Dollar",
+"countries": "Bermuda"
+},
+{
+"code": "KYD",
+"flag": "🇰🇾",
+"zh": "開曼群島幣",
+"places": "開曼群島",
+"en": "Cayman Islands Dollar",
+"countries": "Cayman Islands"
+},
+{
+"code": "AWG",
+"flag": "🇦🇼",
+"zh": "阿魯巴弗羅林",
+"places": "阿魯巴",
+"en": "Aruban Florin",
+"countries": "Aruba"
+},
+{
+"code": "XCD",
+"flag": "🇦🇬",
+"zh": "東加勒比幣",
+"places": "聖露西亞 聖克里斯多福及尼維斯 聖文森 格瑞那達 安地卡",
+"en": "East Caribbean Dollar",
+"countries": "Saint Lucia Saint Kitts Saint Vincent Grenada Antigua"
+},
+{
+"code": "ZAR",
+"flag": "🇿🇦",
+"zh": "南非蘭特",
+"places": "南非",
+"en": "South African Rand",
+"countries": "South Africa"
+},
+{
+"code": "EGP",
+"flag": "🇪🇬",
+"zh": "埃及鎊",
+"places": "埃及",
+"en": "Egyptian Pound",
+"countries": "Egypt"
+},
+{
+"code": "MAD",
+"flag": "🇲🇦",
+"zh": "摩洛哥迪拉姆",
+"places": "摩洛哥",
+"en": "Moroccan Dirham",
+"countries": "Morocco"
+},
+{
+"code": "TND",
+"flag": "🇹🇳",
+"zh": "突尼西亞第納爾",
+"places": "突尼西亞",
+"en": "Tunisian Dinar",
+"countries": "Tunisia"
+},
+{
+"code": "DZD",
+"flag": "🇩🇿",
+"zh": "阿爾及利亞第納爾",
+"places": "阿爾及利亞",
+"en": "Algerian Dinar",
+"countries": "Algeria"
+},
+{
+"code": "LYD",
+"flag": "🇱🇾",
+"zh": "利比亞第納爾",
+"places": "利比亞",
+"en": "Libyan Dinar",
+"countries": "Libya"
+},
+{
+"code": "SDG",
+"flag": "🇸🇩",
+"zh": "蘇丹鎊",
+"places": "蘇丹",
+"en": "Sudanese Pound",
+"countries": "Sudan"
+},
+{
+"code": "SSP",
+"flag": "🇸🇸",
+"zh": "南蘇丹鎊",
+"places": "南蘇丹",
+"en": "South Sudanese Pound",
+"countries": "South Sudan"
+},
+{
+"code": "NGN",
+"flag": "🇳🇬",
+"zh": "奈及利亞奈拉",
+"places": "奈及利亞",
+"en": "Nigerian Naira",
+"countries": "Nigeria"
+},
+{
+"code": "GHS",
+"flag": "🇬🇭",
+"zh": "迦納塞地",
+"places": "迦納",
+"en": "Ghanaian Cedi",
+"countries": "Ghana"
+},
+{
+"code": "KES",
+"flag": "🇰🇪",
+"zh": "肯亞先令",
+"places": "肯亞",
+"en": "Kenyan Shilling",
+"countries": "Kenya"
+},
+{
+"code": "TZS",
+"flag": "🇹🇿",
+"zh": "坦尚尼亞先令",
+"places": "坦尚尼亞",
+"en": "Tanzanian Shilling",
+"countries": "Tanzania"
+},
+{
+"code": "UGX",
+"flag": "🇺🇬",
+"zh": "烏干達先令",
+"places": "烏干達",
+"en": "Ugandan Shilling",
+"countries": "Uganda"
+},
+{
+"code": "ETB",
+"flag": "🇪🇹",
+"zh": "衣索比亞比爾",
+"places": "衣索比亞",
+"en": "Ethiopian Birr",
+"countries": "Ethiopia"
+},
+{
+"code": "RWF",
+"flag": "🇷🇼",
+"zh": "盧安達法郎",
+"places": "盧安達",
+"en": "Rwandan Franc",
+"countries": "Rwanda"
+},
+{
+"code": "BIF",
+"flag": "🇧🇮",
+"zh": "蒲隆地法郎",
+"places": "蒲隆地",
+"en": "Burundian Franc",
+"countries": "Burundi"
+},
+{
+"code": "DJF",
+"flag": "🇩🇯",
+"zh": "吉布地法郎",
+"places": "吉布地",
+"en": "Djiboutian Franc",
+"countries": "Djibouti"
+},
+{
+"code": "SOS",
+"flag": "🇸🇴",
+"zh": "索馬利亞先令",
+"places": "索馬利亞",
+"en": "Somali Shilling",
+"countries": "Somalia"
+},
+{
+"code": "ERN",
+"flag": "🇪🇷",
+"zh": "厄利垂亞納克法",
+"places": "厄利垂亞",
+"en": "Eritrean Nakfa",
+"countries": "Eritrea"
+},
+{
+"code": "MUR",
+"flag": "🇲🇺",
+"zh": "模里西斯盧比",
+"places": "模里西斯",
+"en": "Mauritian Rupee",
+"countries": "Mauritius"
+},
+{
+"code": "SCR",
+"flag": "🇸🇨",
+"zh": "塞席爾盧比",
+"places": "塞席爾",
+"en": "Seychellois Rupee",
+"countries": "Seychelles"
+},
+{
+"code": "MGA",
+"flag": "🇲🇬",
+"zh": "馬達加斯加阿里亞里",
+"places": "馬達加斯加",
+"en": "Malagasy Ariary",
+"countries": "Madagascar"
+},
+{
+"code": "KMF",
+"flag": "🇰🇲",
+"zh": "葛摩法郎",
+"places": "葛摩",
+"en": "Comorian Franc",
+"countries": "Comoros"
+},
+{
+"code": "ZMW",
+"flag": "🇿🇲",
+"zh": "尚比亞克瓦查",
+"places": "尚比亞",
+"en": "Zambian Kwacha",
+"countries": "Zambia"
+},
+{
+"code": "MWK",
+"flag": "🇲🇼",
+"zh": "馬拉威克瓦查",
+"places": "馬拉威",
+"en": "Malawian Kwacha",
+"countries": "Malawi"
+},
+{
+"code": "MZN",
+"flag": "🇲🇿",
+"zh": "莫三比克梅蒂卡爾",
+"places": "莫三比克",
+"en": "Mozambican Metical",
+"countries": "Mozambique"
+},
+{
+"code": "BWP",
+"flag": "🇧🇼",
+"zh": "波札那普拉",
+"places": "波札那",
+"en": "Botswana Pula",
+"countries": "Botswana"
+},
+{
+"code": "NAD",
+"flag": "🇳🇦",
+"zh": "納米比亞幣",
+"places": "納米比亞",
+"en": "Namibian Dollar",
+"countries": "Namibia"
+},
+{
+"code": "SZL",
+"flag": "🇸🇿",
+"zh": "史瓦帝尼里朗吉尼",
+"places": "史瓦帝尼",
+"en": "Eswatini Lilangeni",
+"countries": "Eswatini"
+},
+{
+"code": "LSL",
+"flag": "🇱🇸",
+"zh": "賴索托洛蒂",
+"places": "賴索托",
+"en": "Lesotho Loti",
+"countries": "Lesotho"
+},
+{
+"code": "AOA",
+"flag": "🇦🇴",
+"zh": "安哥拉寬扎",
+"places": "安哥拉",
+"en": "Angolan Kwanza",
+"countries": "Angola"
+},
+{
+"code": "CDF",
+"flag": "🇨🇩",
+"zh": "剛果法郎",
+"places": "剛果民主共和國",
+"en": "Congolese Franc",
+"countries": "DR Congo"
+},
+{
+"code": "XAF",
+"flag": "🇨🇲",
+"zh": "中非法郎",
+"places": "喀麥隆 加彭 查德 剛果共和國 中非共和國 赤道幾內亞",
+"en": "Central African CFA Franc",
+"countries": "Cameroon Gabon Chad Congo Central African Republic Equatorial Guinea"
+},
+{
+"code": "XOF",
+"flag": "🇸🇳",
+"zh": "西非法郎",
+"places": "塞內加爾 象牙海岸 馬利 貝南 多哥 尼日 布吉納法索 幾內亞比索",
+"en": "West African CFA Franc",
+"countries": "Senegal Ivory Coast Mali Benin Togo Niger Burkina Faso Guinea-Bissau"
+},
+{
+"code": "GNF",
+"flag": "🇬🇳",
+"zh": "幾內亞法郎",
+"places": "幾內亞",
+"en": "Guinean Franc",
+"countries": "Guinea"
+},
+{
+"code": "GMD",
+"flag": "🇬🇲",
+"zh": "甘比亞達拉西",
+"places": "甘比亞",
+"en": "Gambian Dalasi",
+"countries": "Gambia"
+},
+{
+"code": "SLE",
+"flag": "🇸🇱",
+"zh": "獅子山利昂",
+"places": "獅子山",
+"en": "Sierra Leonean Leone",
+"countries": "Sierra Leone"
+},
+{
+"code": "LRD",
+"flag": "🇱🇷",
+"zh": "賴比瑞亞幣",
+"places": "賴比瑞亞",
+"en": "Liberian Dollar",
+"countries": "Liberia"
+},
+{
+"code": "CVE",
+"flag": "🇨🇻",
+"zh": "維德角埃斯庫多",
+"places": "維德角",
+"en": "Cape Verdean Escudo",
+"countries": "Cape Verde"
+},
+{
+"code": "STN",
+"flag": "🇸🇹",
+"zh": "聖多美多布拉",
+"places": "聖多美普林西比",
+"en": "São Tomé Dobra",
+"countries": "São Tomé and Príncipe"
+},
+{
+"code": "MRU",
+"flag": "🇲🇷",
+"zh": "茅利塔尼亞烏吉亞",
+"places": "茅利塔尼亞",
+"en": "Mauritanian Ouguiya",
+"countries": "Mauritania"
+},
+{
+"code": "FJD",
+"flag": "🇫🇯",
+"zh": "斐濟幣",
+"places": "斐濟",
+"en": "Fijian Dollar",
+"countries": "Fiji"
+},
+{
+"code": "PGK",
+"flag": "🇵🇬",
+"zh": "巴布亞紐幾內亞基那",
+"places": "巴布亞紐幾內亞",
+"en": "Papua New Guinean Kina",
+"countries": "Papua New Guinea"
+},
+{
+"code": "SBD",
+"flag": "🇸🇧",
+"zh": "索羅門群島幣",
+"places": "索羅門群島",
+"en": "Solomon Islands Dollar",
+"countries": "Solomon Islands"
+},
+{
+"code": "VUV",
+"flag": "🇻🇺",
+"zh": "萬那杜瓦圖",
+"places": "萬那杜",
+"en": "Vanuatu Vatu",
+"countries": "Vanuatu"
+},
+{
+"code": "WST",
+"flag": "🇼🇸",
+"zh": "薩摩亞塔拉",
+"places": "薩摩亞",
+"en": "Samoan Tala",
+"countries": "Samoa"
+},
+{
+"code": "TOP",
+"flag": "🇹🇴",
+"zh": "東加潘加",
+"places": "東加",
+"en": "Tongan Paʻanga",
+"countries": "Tonga"
+},
+{
+"code": "XPF",
+"flag": "🇵🇫",
+"zh": "太平洋法郎",
+"places": "法屬玻里尼西亞 大溪地 新喀里多尼亞",
+"en": "CFP Franc",
+"countries": "French Polynesia Tahiti New Caledonia"
+}
+];
+</script>
+<script>
+/* OneFX 換算核心：以 BigInt 實作十進位運算，不使用浮點數計算金額。
+   與 iOS 版 Core/*.swift 採相同規則，並以同一份 shared/test-vectors.json 驗證。 */
+(function (root) {
+  'use strict';
+  const P10 = n => 10n ** BigInt(n);
+  const abs = n => (n < 0n ? -n : n);
+  const DIGITS = 40; // 除法有效位數
+
+  class Dec {
+    constructor(n, e) { this.n = n; this.e = e; } // 值 = n / 10^e
+    static of(v) {
+      if (v instanceof Dec) return v;
+      const m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(String(v).trim());
+      if (!m || !(m[2] || m[3])) return null;
+      let e = (m[3] || '').length - Number(m[4] || 0);
+      let n = BigInt((m[2] || '') + (m[3] || ''));
+      if (e < 0) { n *= P10(-e); e = 0; }
+      return new Dec(m[1] === '-' ? -n : n, e);
+    }
+    add(o) { const e = Math.max(this.e, o.e); return new Dec(this.n * P10(e - this.e) + o.n * P10(e - o.e), e); }
+    neg() { return new Dec(-this.n, this.e); }
+    sub(o) { return this.add(o.neg()); }
+    mul(o) { return new Dec(this.n * o.n, this.e + o.e); }
+    div(o) {
+      if (o.n === 0n) return null;
+      const lead = abs(this.n).toString().length - abs(o.n).toString().length;
+      const k = Math.max(0, DIGITS - lead);
+      let n = this.n * P10(k) / o.n, e = this.e + k - o.e;
+      if (e < 0) { n *= P10(-e); e = 0; }
+      return new Dec(n, e);
+    }
+    round(p) { // 四捨五入（遠離零）
+      if (this.e <= p) return this;
+      const d = P10(this.e - p), a = abs(this.n);
+      const q = (a + d / 2n) / d;
+      return new Dec(this.n < 0n ? -q : q, p);
+    }
+    cmp(o) { const d = this.sub(o).n; return d > 0n ? 1 : d < 0n ? -1 : 0; }
+    get zero() { return this.n === 0n; }
+    fixed(p) {
+      const r = this.round(p), a = (abs(r.n) * P10(p - r.e)).toString().padStart(p + 1, '0');
+      const s = p ? a.slice(0, -p) + '.' + a.slice(-p) : a;
+      return (r.n < 0n ? '-' : '') + s;
+    }
+    toString() { const s = this.fixed(this.e); return s.includes('.') ? s.replace(/\.?0+$/, '') : s; }
+    toNumber() { return Number(this.toString()); }
+  }
+  const ONE = Dec.of('1'), HUNDRED = Dec.of('100');
+
+  /* ---------- 格式 ---------- */
+  const group = s => { const [i, f] = s.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f === undefined ? '' : '.' + f); };
+  const formatAmount = (d, places) => group(d.fixed(places));
+  function formatRate(d, sig = 6) { // 預設六位有效數字
+    if (d.zero) return '0';
+    const s = d.toString().replace('-', ''), [i, f = ''] = s.split('.');
+    const places = i !== '0' ? Math.max(0, sig - i.length) : Math.min(16, /^0*/.exec(f)[0].length + sig);
+    return group(d.round(places).toString());
+  }
+  const OPS = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+  function formatExpression(x) {
+    return x.replace(/\d+(\.\d*)?/g, group).replace(/[+\-*/]/g, (o, i) => (i === 0 ? '−' : ' ' + OPS[o] + ' ')).trimEnd();
+  }
+
+  /* ---------- 計算機 ---------- */
+  const isOp = c => c !== undefined && '+-*/'.includes(c) && c !== '';
+  function evaluate(x) {
+    while (x.length > 1 && isOp(x[x.length - 1])) x = x.slice(0, -1);
+    const t = []; let i = 0, m;
+    while (i < x.length) {
+      if ((m = /^\d+(\.\d*)?/.exec(x.slice(i)))) { t.push(Dec.of(m[0])); i += m[0].length; }
+      else if (i === 0 && x[0] === '-' && (m = /^-\d+(\.\d*)?/.exec(x))) { t.push(Dec.of(m[0])); i += m[0].length; }
+      else { t.push(x[i]); i++; }
+    }
+    if (t.length % 2 === 0 || !t.every((v, k) => (k % 2 ? typeof v === 'string' : v instanceof Dec))) return null;
+    const sum = [t[0]];
+    for (let k = 1; k < t.length; k += 2) {
+      const o = t[k], b = t[k + 1];
+      if (o === '+') sum.push(b);
+      else if (o === '-') sum.push(b.neg());
+      else { const a = sum.pop(), r = o === '*' ? a.mul(b) : a.div(b); if (!r) return null; sum.push(r); }
+    }
+    return sum.reduce((a, b) => a.add(b));
+  }
+  /* calc = {expr, fresh, error}；key: 0-9 00 000 . + - * / = DEL AC */
+  function press(calc, key) {
+    let { expr, fresh } = calc;
+    const done = (e, f = false, error = null) => ({ expr: e === '' || e === '-' ? '0' : e, fresh: f, error });
+    if (key === 'AC') return done('0');
+    if (key === 'DEL') return done(expr.slice(0, -1));
+    if (key === '=') {
+      const v = evaluate(expr);
+      return v ? done(v.round(8).toString(), true) : { expr, fresh: false, error: '無法除以零' };
+    }
+    if (isOp(key)) {
+      if (expr.endsWith('.')) expr = expr.slice(0, -1);
+      if (isOp(expr[expr.length - 1])) expr = expr.slice(0, -1);
+      return expr.length > 60 ? calc : done(expr + key);
+    }
+    if (fresh) expr = '';
+    const cur = /[\d.]*$/.exec(expr)[0];
+    if (key === '.') return cur.includes('.') ? done(expr) : done(expr + (cur ? '.' : '0.'));
+    const head = expr.slice(0, expr.length - cur.length);
+    let next = cur;
+    for (const d of key) {
+      const [a, b] = (next === '0' ? '' : next).split('.');
+      if (b === undefined ? a.length >= 15 : b.length >= 8) break;
+      next = (next === '0' ? '' : next) + d;
+    }
+    return done(head + next);
+  }
+
+  /* ---------- 匯率 ----------
+     ctx = {rates:{USD:'1',TWD:'31.9',...}（1 USD 可兌換多少）, mode:'market'|'buy'|'sell',
+            bank:{USD:{buy,sell}}（1 外幣 = 多少 TWD）, custom:{USD:'32'}（1 外幣 = 多少 TWD）} */
+  function quote(ctx, code) { // 回傳 1 單位 code 的 TWD 價值，以分數表示避免重複捨入
+    const c = code !== 'TWD' && ctx.custom && ctx.custom[code];
+    if (c) return { num: Dec.of(c), den: ONE, kind: 'custom' };
+    if (ctx.mode === 'buy' || ctx.mode === 'sell') {
+      if (code === 'TWD') return { num: ONE, den: ONE, kind: 'bank' };
+      const b = ctx.bank && ctx.bank[code] && ctx.bank[code][ctx.mode];
+      return b ? { num: Dec.of(b), den: ONE, kind: 'bank' } : null;
+    }
+    const r = ctx.rates && ctx.rates[code], t = ctx.rates && ctx.rates.TWD;
+    return r && t ? { num: Dec.of(t), den: Dec.of(r), kind: 'market' } : null;
+  }
+  function convert(ctx, amount, from, to) {
+    if (from === to) return amount;
+    const a = quote(ctx, from), b = quote(ctx, to);
+    if (!a || !b) return null;
+    if (a.kind === 'market' && b.kind === 'market') return amount.mul(b.den).div(a.den);
+    return amount.mul(a.num).mul(b.den).div(a.den.mul(b.num));
+  }
+  const rate = (ctx, from, to) => convert(ctx, ONE, from, to);
+  /* fee = {percent, fixedTWD, spread}：先扣手續費，再以扣除匯差後的匯率兌換 */
+  function convertNet(ctx, amount, from, to, fee) {
+    if (from === to) return amount;
+    let net = amount.sub(amount.mul(Dec.of(fee.percent || 0)).div(HUNDRED));
+    const fixed = Dec.of(fee.fixedTWD || 0);
+    if (!fixed.zero) { const f = convert(ctx, fixed, 'TWD', from); if (!f) return null; net = net.sub(f); }
+    if (net.n < 0n) net = Dec.of('0');
+    const out = convert(ctx, net, from, to);
+    return out && out.mul(HUNDRED.sub(Dec.of(fee.spread || 0))).div(HUNDRED);
+  }
+
+  /* ---------- API 回應解析（格式或數值不合理就丟出錯誤，不以假資料替代） ---------- */
+  function clean(raw) {
+    const out = {};
+    for (const [k, v] of Object.entries(raw || {})) if (typeof v === 'number' && isFinite(v) && v > 0) out[k.toUpperCase()] = String(v);
+    if (Object.keys(out).length < 30 || !out.TWD || !out.EUR) throw new Error('匯率資料不完整');
+    out.USD = '1';
+    return out;
+  }
+  function parseErApi(j) {
+    if (!j || j.result !== 'success' || j.base_code !== 'USD') throw new Error('匯率服務回應異常');
+    const t = j.time_last_update_unix ? j.time_last_update_unix * 1000 : Date.parse(j.time_last_update_utc);
+    if (!(t > 0)) throw new Error('缺少更新時間');
+    return { rates: clean(j.rates), updated: t, source: 'ExchangeRate-API', url: 'https://www.exchangerate-api.com' };
+  }
+  function parseCurrencyApi(j) {
+    const t = Date.parse((j && j.date) + 'T00:00:00Z');
+    if (!(t > 0)) throw new Error('缺少更新時間');
+    return { rates: clean(j.usd), updated: t, dateOnly: true, source: 'Currency-API', url: 'https://github.com/fawazahmed0/exchange-api' };
+  }
+  function parseHistory(rows) { // Frankfurter v2：[{date, base:'USD', quote, rate}]
+    if (!Array.isArray(rows)) throw new Error('走勢資料格式異常');
+    const out = {};
+    for (const r of rows) if (r && r.base === 'USD' && /^\d{4}-\d\d-\d\d$/.test(r.date) && r.rate > 0) (out[r.date] ||= { USD: 1 })[r.quote] = Number(r.rate);
+    return out;
+  }
+  function series(hist, code, base, days, today) { // 1 code = ? base
+    const from = days ? new Date(Date.parse(today) - days * 864e5).toISOString().slice(0, 10) : '';
+    return Object.keys(hist).filter(d => d >= from).sort()
+      .filter(d => hist[d][code] && hist[d][base]).map(d => ({ d, v: hist[d][base] / hist[d][code] }));
+  }
+  const changePct = s => (s.length > 1 ? (s[s.length - 1].v / s[0].v - 1) * 100 : null);
+
+  const api = { Dec, formatAmount, formatRate, formatExpression, evaluate, press, quote, convert, rate, convertNet, parseErApi, parseCurrencyApi, parseHistory, series, changePct };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.FX = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>
+{
+const { Dec } = FX, $ = id => document.getElementById(id), BY = Object.fromEntries(CURRENCIES.map(c => [c.code, c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const SNAP = globalThis.ONEFX_SNAPSHOT || null; // 只有無法連線的展示環境才會附帶
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem('onefx.' + k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem('onefx.' + k, JSON.stringify(v)); } catch {} }
+};
+const DEFAULTS = { order: ['TWD', 'USD', 'JPY', 'CNY', 'SGD', 'EUR'], active: 'TWD', anchor: 'TWD', expr: '10000', favs: ['TWD', 'USD', 'JPY', 'CNY', 'SGD', 'EUR', 'HKD', 'KRW'], places: 2, theme: 'auto',
+  custom: {}, mode: 'market', bank: {}, bankAt: 0, fee: { on: false, percent: '0', fixedTWD: '0', spread: '0' }, alerts: [], days: 30, trend: 'USD' };
+const S = { ...structuredClone(DEFAULTS), ...(store.get('prefs') || {}) };
+if (S.order.length !== 6 || !S.order.every(c => BY[c])) S.order = DEFAULTS.order.slice();
+let calc = { expr: S.expr, fresh: true, error: null }, data = store.get('rates'), hist = store.get('hist'), status = 'loading', histState = '';
+const save = () => { S.expr = calc.expr; store.set('prefs', S); };
+const ctx = () => ({ rates: data && data.rates, mode: S.mode, bank: S.bank, custom: S.custom });
+const market = () => ({ rates: data && data.rates, mode: 'market' }), MODES = [['market', '市場'], ['buy', '買入'], ['sell', '賣出']];
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const icon = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+
+/* ---------- 換算 ---------- */
+const amount = () => FX.evaluate(calc.expr);
+function valueOf(code) {
+  const a = amount(); if (!a) return null;
+  return S.fee.on ? FX.convertNet(ctx(), a, S.anchor, code, S.fee) : FX.convert(ctx(), a, S.anchor, code);
+}
+const shown = code => { const v = valueOf(code); return v ? FX.formatAmount(v, S.places) : '—'; };
+function takeOver() { // 使用者開始在新選取的幣別輸入時，才把它變成輸入來源，避免只是點選就產生捨入誤差
+  if (S.anchor === S.active) return;
+  const v = valueOf(S.active); S.anchor = S.active;
+  calc = { expr: v ? v.round(S.places).toString() : '0', fresh: true, error: null };
+}
+function key(k) { takeOver(); calc = FX.press(calc, k); if (calc.error) toast(calc.error); save(); render(); }
+
+/* ---------- 主畫面 ---------- */
+$('pad').innerHTML = [['7'], ['8'], ['9'], ['DEL', 'o', '倒退刪除', icon('<path d="M9 5h11v14H9l-6-7zM12.5 9.5l5 5M17.5 9.5l-5 5"/>')], ['AC', 'ac', '全部清除'], ['4'], ['5'], ['6'], ['*', 'o', '乘', '×'], ['/', 'o', '除', '÷'],
+  ['1'], ['2'], ['3'], ['+', 'o', '加'], ['-', 'o', '減', '−'], ['0'], ['00'], ['000'], ['.', '', '小數點'], ['=', 'eq', '等於']]
+  .map(([k, c = '', l = k, t = k]) => `<button data-k="${k}" class="${c}" aria-label="${l}">${t}</button>`).join('');
+$('pad').onclick = e => { const b = e.target.closest('[data-k]'); if (b) key(b.dataset.k); };
+$('quick').innerHTML = [['1千', 1000], ['1萬', 10000], ['10萬', 100000], ['100萬', 1000000]].map(([t, v]) => `<button data-v="${v}">${t}</button>`).join('') + '<button class="line" id="btnShare">LINE 分享</button>';
+$('quick').onclick = e => {
+  if (e.target.id === 'btnShare') return openShare();
+  const v = e.target.dataset.v; if (!v) return;
+  S.anchor = S.active; calc = { expr: v, fresh: true, error: null }; save(); render();
+};
+document.addEventListener('keydown', e => {
+  if ($('dlg').open || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = { Backspace: 'DEL', Escape: 'AC', Enter: '=' }[e.key] || e.key;
+  if (e.key === 'Enter' && e.target.closest('button')) return;
+  if (/^(\d|[.+\-*/=]|DEL|AC)$/.test(k)) { e.preventDefault(); key(k); }
+});
+function buildCards() {
+  $('cards').innerHTML = S.order.map(c => { const m = BY[c]; return `<li data-c="${c}"><button class="cur" aria-label="更換 ${m.zh}"><span class="flag">${m.flag}</span><span><strong>${c}${icon('<path d="M5 9l7 7 7-7"/>')}</strong><em>${m.zh}</em></span></button><button class="val"><div class="amt"><span></span></div><div class="sub"><span></span><span></span></div></button><button class="copy" aria-label="複製 ${m.zh} 金額">${icon('<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5v-1a1.5 1.5 0 00-1.500-1.500H5A1.500 1.500 0 003.500 4.500V14A1.500 1.500 0 005 15.500h.5"/>')}</button></li>`; }).join('');
+  render();
+}
+function dayPct(code) { if (!hist || code === S.active) return null; return FX.changePct(FX.series(hist.rows, code, S.active, 14, today()).slice(-2)); }
+const flat = p => Math.abs(p) < .005, pctText = p => (flat(p) ? '' : p > 0 ? '▲' : '▼') + Math.abs(p).toFixed(2) + '%', pctClass = p => (flat(p) ? '' : p > 0 ? 'up' : 'down');
+function render() {
+  const a = amount();
+  for (const li of $('cards').children) {
+    const c = li.dataset.c, on = c === S.active, typing = c === S.anchor, [s1, s2] = li.querySelectorAll('.sub span'), t = li.querySelector('.amt>span');
+    li.classList.toggle('on', on);
+    const text = typing ? FX.formatExpression(calc.expr) : shown(c);
+    t.textContent = text; t.style.transform = '';
+    const w = t.parentNode.clientWidth, sw = t.offsetWidth; if (sw > w && sw) t.style.transform = `translateX(${w - sw}px) scale(${w / sw})`;
+    li.querySelector('.val').setAttribute('aria-label', `${BY[c].zh} ${text}${on ? '，輸入中' : ''}`);
+    s2.textContent = ''; s2.className = '';
+    if (on) s1.textContent = typing && /\d[+\-*/]/.test(calc.expr) && a ? '= ' + FX.formatAmount(a, S.places) : '基準貨幣';
+    else {
+      const r = FX.rate(ctx(), c, S.active);
+      s1.textContent = r ? `1 ${c} = ${FX.formatRate(r, 5)} ${S.active}` : '無匯率資料';
+      const p = dayPct(c);
+      if (S.custom[c] || S.custom[S.active]) { s2.textContent = '自訂'; s2.className = 'down'; }
+      else if (r && p !== null && S.mode === 'market') { s2.textContent = pctText(p); s2.className = pctClass(p); s2.title = '最近兩個報價日的漲跌'; if (s1.scrollWidth > s1.clientWidth) s2.textContent = ''; }
+    }
+  }
+  renderStatus(); drawTrend($('trendSide'));
+}
+const when = d => { if (!d) return ''; const o = { month: 'numeric', day: 'numeric' }; if (!d.dateOnly) Object.assign(o, { hour: '2-digit', minute: '2-digit', hour12: false }); return new Date(d.updated).toLocaleString('zh-TW', o); };
+function renderStatus() {
+  const el = $('status'), src = data ? `<a href="${esc(data.url)}" target="_blank" rel="noopener">${esc(data.source)}</a>` : '';
+  const m = { loading: ['更新中', data ? `${src} ${when(data)}` : '正在取得匯率'], live: ['市場參考', `${src} · ${when(data)} 更新`], offline: ['離線', data ? `沿用 ${when(data)} 的匯率 · ${src}` : ''],
+    snapshot: ['非即時', `${when(data)} 的真實匯率存檔 · ${src}`], none: ['無法連線', '尚未取得匯率，連線後請按重新整理'] }[status];
+  el.className = 'st' + (status === 'live' || status === 'loading' ? '' : ' off');
+  if (S.mode !== 'market') m.splice(0, 2, `銀行${S.mode === 'buy' ? '買入' : '賣出'}`, `自行輸入 · ${new Date(S.bankAt).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' })} 牌價`);
+  const bank = Object.keys(S.bank).length ? `<div class="seg mode">${MODES.map(([v, t]) => `<button data-m="${v}" aria-pressed="${v === S.mode}">${t}</button>`).join('')}</div>` : '';
+  el.innerHTML = `<i></i><p><b>${m[0]}</b>　${m[1]}</p>${bank}${S.fee.on ? '<span>已扣手續費</span>' : ''}`;
+  $('btnRefresh').classList.toggle('spin', status === 'loading');
+}
+
+$('status').onclick = e => { const m = e.target.dataset.m; if (m) { S.mode = m; save(); render(); } };
+/* ---------- 卡片操作：點選、更換、複製、長按拖曳 ---------- */
+let drag = null, suppress = false;
+$('cards').onclick = e => {
+  if (suppress) { suppress = false; return; }
+  const li = e.target.closest('li'); if (!li) return; const c = li.dataset.c;
+  if (e.target.closest('.cur')) return openPicker(c);
+  if (e.target.closest('.copy')) { const v = valueOf(c); return v ? copy(FX.formatAmount(v, S.places), `已複製 ${c} ${FX.formatAmount(v, S.places)}`) : toast('目前沒有可複製的金額'); }
+  S.active = c; if (S.trend === c) S.trend = S.order.find(x => x !== c); save(); render();
+};
+$('cards').onpointerdown = e => {
+  suppress = false; const li = e.target.closest('li'); if (!li || e.button) return;
+  drag = { li, y: e.clientY, x: e.clientX, on: false, id: e.pointerId };
+  drag.t = setTimeout(() => { if (!drag) return; drag.on = true; li.classList.add('drag'); try { li.setPointerCapture(drag.id); } catch {} navigator.vibrate?.(12); }, 380);
+};
+$('cards').onpointermove = e => {
+  if (!drag) return; const dy = e.clientY - drag.y;
+  if (!drag.on) { if (Math.hypot(dy, e.clientX - drag.x) > 9) { clearTimeout(drag.t); drag = null; } return; }
+  const { li } = drag, step = li.offsetHeight + parseFloat(getComputedStyle($('cards')).rowGap);
+  let d = dy;
+  if (d > step / 2 && li.nextElementSibling) { li.nextElementSibling.after(li); drag.y += step; d -= step; }
+  else if (d < -step / 2 && li.previousElementSibling) { li.previousElementSibling.before(li); drag.y -= step; d += step; }
+  li.style.transform = `translateY(${d}px)`;
+};
+const drop = () => {
+  if (!drag) return; clearTimeout(drag.t);
+  if (drag.on) { drag.li.classList.remove('drag'); drag.li.style.transform = ''; S.order = [...$('cards').children].map(l => l.dataset.c); suppress = true; setTimeout(() => suppress = false, 60); save(); }
+  drag = null;
+};
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+document.addEventListener('touchmove', e => { if (drag && drag.on) e.preventDefault(); }, { passive: false });
+$('cards').oncontextmenu = e => e.preventDefault();
+
+let tt; function toast(m, ms = 2200) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, ms); }
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch { const t = document.createElement('textarea'); t.value = text; ($('dlg').open ? $('dlg') : document.body).append(t); t.select(); const ok = document.execCommand('copy'); t.remove(); toast(ok ? msg : '此瀏覽器不允許複製'); }
+}
+
+/* ---------- 匯率更新 ---------- */
+async function getJSON(url) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 9000);
+  try { const r = await fetch(url, { signal: c.signal, cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); }
+}
+const SOURCES = [['https://open.er-api.com/v6/latest/USD', FX.parseErApi], ['https://latest.currency-api.pages.dev/v1/currencies/usd.min.json', FX.parseCurrencyApi], ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json', FX.parseCurrencyApi]];
+let busy = false;
+async function refresh(manual) {
+  if (busy) return; busy = true; status = 'loading'; renderStatus();
+  let got = null;
+  for (const [u, p] of SOURCES) { try { got = p(await getJSON(u)); break; } catch {} }
+  if (got) { data = { ...got, fetched: Date.now() }; store.set('rates', data); status = 'live'; }
+  else if (SNAP && (!data || data.snapshot || data.updated <= SNAP.rates.updated)) { data = { ...SNAP.rates, snapshot: true }; status = 'snapshot'; }
+  else status = data ? 'offline' : 'none';
+  busy = false; render();
+  if (manual) toast(got ? '匯率已更新' : status === 'snapshot' ? '此預覽頁無法連線，顯示匯率存檔' : '更新失敗，請檢查網路');
+  if (got) checkAlerts();
+  loadHistory();
+}
+async function loadHistory() {
+  const need = [...new Set(['TWD', ...S.order])].filter(c => c !== 'USD');
+  if (hist && hist.day === today() && need.every(c => hist.codes.includes(c))) return;
+  histState = 'loading';
+  const from = new Date(Date.now() - 372 * 864e5).toISOString().slice(0, 10), url = q => `https://api.frankfurter.dev/v2/rates?base=USD&quotes=${q}&from=${from}`;
+  let rows = null;
+  try { rows = await getJSON(url(need.join(','))); FX.parseHistory(rows); }
+  catch { const all = await Promise.allSettled(need.map(c => getJSON(url(c)))); rows = all.flatMap(r => (r.status === 'fulfilled' && Array.isArray(r.value) ? r.value : [])); }
+  if (rows.length) { hist = { day: today(), codes: need, rows: FX.parseHistory(rows) }; store.set('hist', hist); }
+  else if (!hist && SNAP && SNAP.hist) hist = { day: '', codes: [], rows: SNAP.hist };
+  histState = hist ? '' : 'fail'; render(); if ($('dlg').dataset.v === 'trend' && $('dlg').open) drawTrend($('trendDlg'));
+}
+addEventListener('online', () => refresh()); addEventListener('offline', () => { if (data && !data.snapshot) { status = 'offline'; renderStatus(); } });
+setInterval(() => { if (!document.hidden) refresh(); }, 30 * 6e4);
+
+/* ---------- 走勢圖 ---------- */
+let hover = null;
+function drawTrend(el) {
+  if (!el || !el.offsetParent) return;
+  if (!S.order.includes(S.trend) || S.trend === S.active) S.trend = S.order.find(x => x !== S.active);
+  const s = hist ? FX.series(hist.rows, S.trend, S.active, S.days, today()) : [], p = FX.changePct(s), last = s[s.length - 1], cur = hover !== null && s[hover] || last;
+  const f = v => FX.formatRate(Dec.of(v.toPrecision(12)));
+  if (!el.firstChild) {
+    el.innerHTML = `<div class="top"><strong></strong><em></em></div><svg class="c" role="img"></svg><p></p><div class="seg" data-s="days"></div><div class="seg" data-s="trend"></div>`;
+    el.onclick = e => { const b = e.target.closest('.seg button'); if (!b) return; const k = b.parentNode.dataset.s; S[k] = k === 'days' ? +b.dataset.v : b.dataset.v; hover = null; save(); drawTrend(el); };
+    const g = el.querySelector('svg'), mv = e => { const n = +g.dataset.n; if (n < 2) return; const r = g.getBoundingClientRect(); hover = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1)))); drawTrend(el); };
+    g.onpointermove = mv; g.onpointerdown = mv; g.onpointerleave = () => { hover = null; drawTrend(el); };
+  }
+  const [days, codes] = el.querySelectorAll('.seg'), seg = (list, v) => list.map(([k, t]) => `<button data-v="${k}" aria-pressed="${k === v}">${t}</button>`).join('');
+  days.innerHTML = seg([[7, '7 天'], [30, '30 天'], [90, '90 天'], [365, '1 年']], S.days);
+  codes.innerHTML = seg(S.order.filter(c => c !== S.active).map(c => [c, c]), S.trend);
+  el.querySelector('strong').textContent = cur ? `1 ${S.trend} = ${f(cur.v)} ${S.active}` : `${S.trend} / ${S.active}`;
+  const em = el.querySelector('em'); em.textContent = p === null ? '' : pctText(p); em.className = p === null ? '' : pctClass(p);
+  const g = el.querySelector('svg'), note = el.querySelector('p'); g.dataset.n = s.length;
+  if (s.length < 2) { g.innerHTML = ''; note.textContent = histState === 'loading' ? '走勢載入中…' : hist ? '這個幣別組合沒有歷史資料' : '走勢資料需要連線取得'; return; }
+  const W = g.clientWidth, H = g.clientHeight, lo = Math.min(...s.map(x => x.v)), hi = Math.max(...s.map(x => x.v)), sp = hi - lo || hi * .01;
+  const X = i => i / (s.length - 1) * (W - 8) + 4, Y = v => 12 + (1 - (v - lo) / sp) * (H - 24), L = s.map((x, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(x.v).toFixed(1)}`).join('');
+  const hi_ = hover !== null && s[hover] ? hover : s.length - 1;
+  g.setAttribute('viewBox', `0 0 ${W} ${H}`); g.setAttribute('aria-label', `${S.trend} 對 ${S.active} ${S.days} 天走勢`);
+  g.innerHTML = [lo, hi].map(v => `<line x1="0" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="3 4"/>`).join('') + `<path d="${L}L${X(s.length - 1)} ${H}L${X(0)} ${H}Z" fill="var(--em)" opacity=".13"/><path d="${L}" fill="none" stroke="var(--em)" stroke-width="2.5" stroke-linejoin="round"/>` + (hover !== null ? `<line x1="${X(hi_)}" x2="${X(hi_)}" y1="0" y2="${H}" stroke="var(--mute)"/>` : '') + `<circle cx="${X(hi_)}" cy="${Y(s[hi_].v)}" r="5" fill="var(--em)" stroke="var(--bg)" stroke-width="2"/>`;
+  note.textContent = `${cur.d}　最高 ${f(hi)}　最低 ${f(lo)}　來源 Frankfurter 每日參考匯率`;
+}
+
+/* ---------- 對話框 ---------- */
+const dlg = $('dlg');
+function open_(view, title, html) { dlg.dataset.v = view; $('dlgT').textContent = title; $('dlgB').innerHTML = html; $('q').hidden = view !== 'picker'; $('dlgB').onclick = $('dlgB').oninput = $('dlgB').onchange = null; if (!dlg.open) dlg.showModal(); $('dlgB').scrollTop = 0; }
+$('dlgX').onclick = () => dlg.close(); dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+dlg.onclose = () => { hover = null; render(); };
+
+function openPicker(old) {
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/臺/g, '台');
+  const draw = () => {
+    const q = norm($('q').value.trim()), hit = CURRENCIES.filter(c => !q || norm([c.code, c.zh, c.places, c.en, c.countries].join(' ')).includes(q));
+    const row = c => `<li><button class="go" data-go="${c.code}"><span class="f">${c.flag}</span><span><b>${c.code}</b>　${c.zh}${S.order.includes(c.code) ? ' <small style="display:inline;color:var(--emt)">使用中</small>' : ''}<small>${c.places.split(' ')[0]} · ${c.en}</small></span></button><button class="star ${S.favs.includes(c.code) ? 'on' : ''}" data-star="${c.code}" aria-label="收藏 ${c.zh}" aria-pressed="${S.favs.includes(c.code)}">${icon('<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>')}</button></li>`;
+    const fav = hit.filter(c => S.favs.includes(c.code)), rest = hit.filter(c => !S.favs.includes(c.code));
+    $('dlgB').innerHTML = `<ul class="pk">${fav.length ? '<h3>收藏</h3>' + fav.map(row).join('') : ''}${rest.length ? `<h3>${q ? '搜尋結果' : `所有貨幣（共 ${CURRENCIES.length} 種）`}</h3>` + rest.map(row).join('') : ''}</ul>${hit.length ? '' : '<p class="note">找不到符合的貨幣，請試試國家名稱或三碼代號。</p>'}`;
+  };
+  $('q').value = ''; open_('picker', `更換 ${old} ${BY[old].zh}`, ''); draw(); $('q').oninput = draw;
+  $('dlgB').onclick = e => {
+    const s = e.target.closest('[data-star]'), g = e.target.closest('[data-go]');
+    if (s) { const c = s.dataset.star, y = $('dlgB').scrollTop; S.favs = S.favs.includes(c) ? S.favs.filter(x => x !== c) : [...S.favs, c]; save(); draw(); $('dlgB').scrollTop = y; }
+    if (g) { swap(old, g.dataset.go); dlg.close(); }
+  };
+}
+function swap(old, nu) {
+  if (old === nu) return;
+  const i = S.order.indexOf(old), j = S.order.indexOf(nu);
+  if (j >= 0) S.order[j] = old; // 已在畫面上：兩者對調位置
+  else { if (S.anchor === old && S.active !== old) takeOver(); if (S.active === old) { takeOver(); S.active = S.anchor = nu; } if (S.trend === old) S.trend = nu; }
+  S.order[i] = nu; save(); buildCards(); loadHistory();
+}
+function shareText() {
+  return ['一匯五 OneFX 匯率換算', ...S.order.map(c => `${BY[c].flag} ${c} ${BY[c].zh}　${shown(c)}`), `匯率：${Object.keys(S.custom).some(c => S.order.includes(c)) ? '含自訂匯率' : S.mode === 'market' ? '市場參考' : '銀行' + (S.mode === 'buy' ? '買入' : '賣出') + '（自行輸入牌價）'}${S.fee.on ? '，已扣手續費與匯差' : ''}${S.mode === 'market' ? `｜${data.source}｜${new Date(data.updated).toLocaleDateString('zh-TW')}${status === 'live' ? '' : '（非最新）'}` : ''}`].join('\n');
+}
+function openShare() {
+  if (!data) return toast('尚未取得匯率，無法分享');
+  const t = shareText();
+  open_('share', '分享換算結果', `<pre>${esc(t)}</pre><a class="big g" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(t)}">用 LINE 傳送</a><button class="big" id="cpAll">複製全部文字</button>`);
+  $('cpAll').onclick = () => copy(t, '已複製六種貨幣換算結果');
+}
+$('btnTrend').onclick = () => { open_('trend', '匯率走勢', '<div class="tr" id="trendDlg" style="height:min(420px,60vh)"></div>'); drawTrend($('trendDlg')); if (!hist) loadHistory(); };
+$('btnRefresh').onclick = () => refresh(true);
+
+const numOK = v => { const d = Dec.of(v); return d && d.n >= 0n ? d : null; };
+$('btnSet').onclick = () => {
+  const others = S.order.filter(c => c !== 'TWD');
+  open_('set', '設定', `<h3>顯示</h3>
+<div class="row"><label for="fP">小數點位數</label><select id="fP">${[0, 1, 2, 3, 4, 5, 6].map(n => `<option ${n === S.places ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+<div class="row"><label for="fT">外觀</label><select id="fT">${[['auto', '跟隨系統'], ['light', '淺色'], ['dark', '深色']].map(([v, t]) => `<option value="${v}" ${v === S.theme ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+<h3>手續費與匯差</h3>
+<div class="row"><label for="fOn">套用到主畫面換算</label><input type="checkbox" id="fOn" ${S.fee.on ? 'checked' : ''}></div>
+${[['percent', '手續費 %'], ['fixedTWD', '固定手續費（台幣）'], ['spread', '匯差 %']].map(([k, t]) => `<div class="row"><label for="f_${k}">${t}</label><input id="f_${k}" data-fee="${k}" inputmode="decimal" value="${esc(S.fee[k])}"></div>`).join('')}
+<p class="note" id="feeOut"></p>
+<h3>自訂匯率</h3><p class="note">填入後優先使用你的匯率，清空即恢復市場參考匯率。</p>
+${others.map(c => { const r = FX.rate(market(), c, 'TWD'); return `<div class="row"><label for="c_${c}">${BY[c].flag} 1 ${c} = ? TWD</label><input id="c_${c}" data-cus="${c}" inputmode="decimal" value="${esc(S.custom[c] || '')}" placeholder="${r ? FX.formatRate(r) : ''}"></div>`; }).join('')}
+<h3>銀行牌價（1 外幣 = ? 台幣）</h3><p class="note">填入往來銀行公布的牌價後，主畫面會出現「市場／買入／賣出」切換。買入是銀行向你買外幣，賣出是銀行賣外幣給你。可參考<a href="https://rate.bot.com.tw/xrt?Lang=zh-TW" target="_blank" rel="noopener">臺灣銀行牌告</a>。</p>
+${others.map(c => `<div class="row bank"><span>${BY[c].flag} ${c}</span>${['buy', 'sell'].map(k => `<input id="b_${c}_${k}" data-bank="${c}" data-side="${k}" inputmode="decimal" aria-label="${c} ${k === 'buy' ? '買入' : '賣出'}" placeholder="${k === 'buy' ? '買入' : '賣出'}" value="${esc((S.bank[c] || {})[k] || '')}">`).join('')}</div>`).join('')}
+<h3>匯率資料</h3>
+<p class="note">${data ? `目前來源：<a href="${esc(data.url)}" target="_blank" rel="noopener">${esc(data.source)}</a>，資料時間 ${new Date(data.updated).toLocaleString('zh-TW')}。` : '尚未取得匯率。'}市場參考匯率每日更新，不是逐秒報價，實際成交以銀行為準。走勢圖來源為 <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a>。</p>
+
+<button class="big" id="reset">恢復預設六種貨幣與設定</button>`);
+  const out = () => { const a = amount(), to = S.order.find(c => c !== S.active), from = S.active, v = S.anchor === from ? a : valueOf(from), n = v && FX.convertNet(ctx(), v, from, to, S.fee), g = v && FX.convert(ctx(), v, from, to); $('feeOut').textContent = n && g ? `試算：${FX.formatAmount(v, 2)} ${from} 實際可換 ${FX.formatAmount(n, 2)} ${to}，因費用少 ${FX.formatAmount(g.sub(n), 2)} ${to}。` : ''; };
+  out();
+  $('dlgB').oninput = $('dlgB').onchange = e => {
+    const t = e.target;
+    if (t.id === 'fP') S.places = +t.value;
+    else if (t.id === 'fT') { S.theme = t.value; theme(); }
+    else if (t.id === 'fOn') S.fee.on = t.checked;
+    else if (t.dataset.fee) { const d = numOK(t.value || '0'), bad = !d || (t.dataset.fee !== 'fixedTWD' && d.cmp(Dec.of('100')) > 0); t.setAttribute('aria-invalid', bad); if (bad) return toast('請輸入正確的數字'); S.fee[t.dataset.fee] = t.value || '0'; }
+    else if (t.dataset.cus) { const d = t.value && numOK(t.value); if (t.value && (!d || d.zero)) { if (e.type === 'change') toast('匯率必須大於 0'); delete S.custom[t.dataset.cus]; } else if (t.value) S.custom[t.dataset.cus] = t.value; else delete S.custom[t.dataset.cus]; }
+    else if (t.dataset.bank) {
+      const c = t.dataset.bank, d = t.value && numOK(t.value); if (t.value && (!d || d.zero)) { if (e.type === 'change') toast('牌價必須大於 0'); }
+      const b = { ...S.bank[c] }; if (d && !d.zero) b[t.dataset.side] = t.value; else delete b[t.dataset.side];
+      if (b.buy || b.sell) S.bank[c] = b; else delete S.bank[c];
+      S.bankAt = Date.now(); if (!Object.keys(S.bank).length) S.mode = 'market';
+    }
+    save(); out(); render();
+  };
+  $('reset').onclick = () => { const keep = { alerts: S.alerts }; Object.assign(S, structuredClone(DEFAULTS), keep); calc = { expr: S.expr, fresh: true, error: null }; theme(); save(); buildCards(); dlg.close(); toast('已恢復預設'); };
+};
+/* ---------- 到價提醒 ---------- */
+$('btnAlert').onclick = () => {
+  const opts = v => S.order.map(c => `<option ${c === v ? 'selected' : ''}>${c}</option>`).join(''), from = S.order.find(c => c !== S.active);
+  const draw = () => {
+    open_('alert', '到價通知', `<div class="row"><label for="aF">幣別</label><select id="aF">${opts(from)}</select></div><div class="row"><label for="aT">計價貨幣</label><select id="aT">${opts(S.active)}</select></div>
+<div class="row"><label for="aD">條件</label><select id="aD"><option value="ge">漲到（含）以上</option><option value="le">跌到（含）以下</option></select></div><div class="row"><label for="aR">目標匯率</label><input id="aR" inputmode="decimal"></div><p class="note" id="aN"></p><button class="big" id="aAdd">新增通知</button>
+<h3>已設定</h3>${S.alerts.length ? S.alerts.map((a, i) => `<div class="row"><span>1 ${esc(a.from)} ${a.dir === 'ge' ? '≥' : '≤'} ${esc(a.target)} ${esc(a.to)}<small class="note" style="display:block;margin:0">${a.hit ? '已到價 ' + new Date(a.hit).toLocaleString('zh-TW') : '監看中'}</small></span><button class="del" data-i="${i}">刪除</button></div>`).join('') : '<p class="note">還沒有設定任何通知。</p>'}
+<p class="note">網頁版只在頁面開啟時檢查並顯示提醒；iOS App 會在背景定時檢查並發送系統通知。</p>`);
+    const cur = () => { const r = FX.rate(market(), $('aF').value, $('aT').value); $('aN').textContent = r && $('aF').value !== $('aT').value ? `目前 1 ${$('aF').value} = ${FX.formatRate(r)} ${$('aT').value}` : '請選擇兩種不同的貨幣'; };
+    cur(); $('dlgB').onchange = cur;
+    $('aAdd').onclick = () => { const d = numOK($('aR').value); if (!d || d.zero || $('aF').value === $('aT').value) return toast('請選兩種貨幣並輸入大於 0 的匯率'); S.alerts.push({ from: $('aF').value, to: $('aT').value, dir: $('aD').value, target: d.toString() }); save(); draw(); if (status === 'live') checkAlerts(); };
+    $('dlgB').onclick = e => { const i = e.target.dataset.i; if (i !== undefined) { S.alerts.splice(+i, 1); save(); draw(); } };
+  };
+  draw();
+};
+function checkAlerts() {
+  const msg = [];
+  for (const a of S.alerts) { if (a.hit) continue; const r = FX.rate(market(), a.from, a.to); if (!r) continue; const c = r.cmp(Dec.of(a.target)); if (a.dir === 'ge' ? c >= 0 : c <= 0) { a.hit = Date.now(); msg.push(`1 ${a.from} = ${FX.formatRate(r)} ${a.to}`); } }
+  if (msg.length) { save(); toast('到價通知：' + msg.join('、'), 8000); }
+}
+const theme = () => { const r = document.documentElement; if (S.theme !== 'auto') r.dataset.theme = S.theme; else if (r.dataset.own) delete r.dataset.theme; if (S.theme !== 'auto') r.dataset.own = 1; else delete r.dataset.own; };
+theme(); buildCards(); new ResizeObserver(() => render()).observe($('cards')); refresh();
+}
+</script>
+</body>
+</html>

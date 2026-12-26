@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="一匯五">
+<!--CONTENT-->
+<title>一匯五 OneFX</title>
+<meta name="claude:search" content="一匯五 OneFX 多國貨幣匯率換算工具。輸入一種貨幣的金額，另外五種立即同步換算。深海軍藍與翡翠綠的金融 App 介面，附計算機鍵盤、走勢圖、手續費試算與自訂匯率。Currency converter calculator.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;--navy:#0b1f3f;--em:#0fa672;
+--bg:light-dark(#ffffff,#071326);--ink:light-dark(#0b1f3f,#f2f6fc);--mute:light-dark(#53617a,#9fb0ca);--card:light-dark(#f3f5f9,#10223f);--on:light-dark(#e6f7f0,#0d3338);
+--line:light-dark(#d9dfe9,#22385c);--key:light-dark(#ffffff,#1b3156);--keyop:light-dark(#dbe3ef,#2a4675);--pad:light-dark(#e9edf4,#0b1a33);--emt:light-dark(#047852,#3fd9a2);--red:light-dark(#c42b32,#ff8a8a);--warn:light-dark(#8a5200,#ffc766)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--em);outline-offset:1px}
+[hidden]{display:none!important}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.app{height:100%;display:grid;grid-template:"h" auto "s" auto "c" minmax(0,1fr) "t" auto "k" auto/minmax(0,1fr)}
+.app>*{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{grid-area:h;background:var(--navy);color:#fff;display:flex;align-items:center;gap:2px;padding-top:calc(env(safe-area-inset-top,0px) + 4px);padding-bottom:4px;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+h1{font-size:21px;font-weight:700;flex:1;letter-spacing:.02em;white-space:nowrap}h1 small{font-size:14px;font-weight:500;opacity:.75;margin-left:6px;letter-spacing:0}
+header button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}header button:active{background:#ffffff22}
+.spin svg{animation:r 1s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.st{grid-area:s;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);padding-block:7px;white-space:nowrap}
+.st b{font-weight:600;color:var(--emt)}.st.off b{color:var(--warn)}.st p{overflow:hidden;text-overflow:ellipsis;flex:1}.st a{color:inherit}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--em);flex:none}.st.off i{background:#e79a1f}
+.mode{padding:2px;flex:none}.mode button{height:28px;padding-inline:9px;font-size:13px}.row.bank input:not([type=checkbox]){width:96px}
+.st span{flex:none;background:var(--on);color:var(--emt);border-radius:6px;padding:1px 7px}
+.cw{grid-area:c;container-type:size;overflow-y:auto;overscroll-behavior:contain}
+ul{list-style:none;padding:0}
+#cards{display:grid;grid-auto-rows:minmax(46px,1fr);gap:clamp(5px,1.3cqh,12px);height:100%;min-height:305px;padding-block:2px}
+#cards li{display:flex;align-items:stretch;background:var(--card);border-radius:16px;border:2px solid transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#cards li.on{background:var(--on);border-color:var(--em)}
+#cards li.drag{position:relative;z-index:3;box-shadow:0 12px 30px #0b1f3f55;opacity:.96}
+.cur{display:flex;align-items:center;gap:8px;padding-left:10px;text-align:left;flex:none}
+.flag{font-size:clamp(28px,7.2cqh,46px);line-height:1}
+.cur strong{display:block;font-size:clamp(17px,3.9cqh,26px);line-height:1.15}.cur strong svg{display:inline;width:12px;height:12px;margin-left:3px;opacity:.55;stroke-width:3}
+.cur em{font-style:normal;font-size:clamp(13px,2.8cqh,18px);color:var(--mute);white-space:nowrap;display:block;max-width:8.2em;overflow:hidden;text-overflow:ellipsis}
+.val{flex:1;text-align:right;padding-left:4px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.amt{font-size:clamp(25px,7cqh,46px);line-height:1.12;font-weight:650;white-space:nowrap;letter-spacing:-.01em;height:1.12em}.amt>span{display:inline-block;transform-origin:right}
+.sub{font-size:clamp(13px,2.7cqh,17px);color:var(--mute);white-space:nowrap;line-height:1.3;display:flex;justify-content:flex-end;gap:5px}.sub span:first-child{overflow:hidden;text-overflow:ellipsis}
+.up{color:var(--red)}.down{color:var(--emt)}
+.sub span:empty{display:none}
+.copy{width:40px;flex:none;display:grid;place-items:center;color:var(--mute)}.copy svg{width:19px;height:19px}
+.quick{grid-area:t;display:flex;gap:8px;padding-block:8px}
+.quick button{flex:1;height:40px;border-radius:12px;background:var(--card);font-weight:600;font-size:16px;white-space:nowrap}
+.quick .line{background:#06c755;color:#04260f;flex:1.5}
+.pad{grid-area:k;background:var(--pad);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding-top:9px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));grid-auto-rows:clamp(46px,7.2vh,88px)}
+.pad button{background:var(--key);border-radius:13px;font-size:clamp(24px,3.4vh,36px);font-weight:500;box-shadow:0 1px 0 light-dark(#b9c4d6,#050d1b);display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pad button:active{filter:brightness(.88)}.pad .o{background:var(--keyop)}.pad .ac{background:light-dark(#0b1f3f,#4468a4);color:#fff;font-size:21px;font-weight:650}.pad .eq{background:var(--em);color:#03251a;font-weight:700}
+.side{display:none}
+@media(min-aspect-ratio:1/1) and (min-width:600px){
+.app{grid-template:"h h" auto "s s" auto "c r" minmax(0,1fr) "c t" auto "c k" auto/minmax(0,1.08fr) minmax(0,1fr);max-width:1500px;margin-inline:auto}
+.cw{padding-right:8px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}.quick,.side{padding-left:8px}.pad{margin-left:8px;border-radius:18px 0 0 0;padding-left:12px}
+.side{grid-area:r}.pad{grid-auto-rows:clamp(44px,8.6vh,84px)}}
+@media(min-aspect-ratio:1/1) and (min-width:760px) and (min-height:640px){.side{display:flex;flex-direction:column}#btnTrend{display:none}}
+@media(max-height:720px) and (max-aspect-ratio:1/1){.pad{grid-auto-rows:clamp(40px,6.3vh,60px);gap:6px}.quick{padding-block:5px}}
+dialog[data-v=picker]{height:88%}
+@media(min-aspect-ratio:1/1) and (max-height:430px){.st{padding-block:3px}.quick{padding-block:5px}.quick button{height:38px}}
+.tr{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.tr .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.tr .top strong{font-size:24px}.tr .top em{font-style:normal;font-weight:600}
+.seg{display:flex;background:var(--card);border-radius:11px;padding:3px}.seg button{flex:1;height:38px;border-radius:9px;font-size:15px;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:600}
+.tr svg.c{width:100%;flex:1;min-height:110px;display:block;touch-action:pan-y}.tr p{font-size:13px;color:var(--mute)}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(100%,560px);max-width:none;max-height:88%;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#04102299}
+@media(min-width:600px){dialog{margin:auto;border-radius:22px}}
+.dh{display:flex;align-items:center;padding:10px 8px 6px 20px;flex:none}.dh h2{font-size:20px;flex:1}.dh button{height:44px;padding-inline:14px;font-weight:600;color:var(--emt)}
+.db{overflow-y:auto;padding:6px 20px max(24px,env(safe-area-inset-bottom,0px));flex:1;min-height:0}
+.search{width:calc(100% - 40px);margin:0 20px 8px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding-inline:14px;flex:none}
+.pk li{display:flex;align-items:center;border-bottom:1px solid var(--line)}.pk .go{flex:1;display:flex;gap:12px;align-items:center;text-align:left;min-height:58px}.pk .f{font-size:28px;line-height:1}.pk small{display:block;color:var(--mute);font-size:14px}
+.star{width:46px;height:46px;display:grid;place-items:center;color:var(--mute)}.star.on{color:#d99a00}.star.on svg{fill:currentColor}
+h3{font-size:15px;margin:20px 0 6px;color:var(--mute);font-weight:600}.row{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line)}.row>label,.row>span:first-child{flex:1}
+.row input:not([type=checkbox]),.row select{width:128px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding-inline:10px;text-align:right}.row select{text-align:left}
+.row input[type=checkbox]{width:26px;height:26px;accent-color:var(--em)}
+.note{font-size:14px;color:var(--mute);margin-block:8px}.note a{color:var(--emt)}
+.big{display:grid;place-items:center;width:100%;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-weight:600;margin-top:10px;text-decoration:none}.big.g{background:#06c755;color:#04260f}.del{color:var(--red);height:44px;padding-inline:8px}
+pre{white-space:pre-wrap;font:inherit;background:var(--card);border-radius:14px;padding:14px;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);background:var(--navy);color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:11px 18px;font-size:15px;z-index:9;max-width:92vw;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.spin svg{animation:none}}
+</style>
+<div class="app">
+<header><h1>一匯五<small>OneFX</small></h1>
+<button id="btnTrend" aria-label="匯率走勢"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg></button>
+<button id="btnAlert" aria-label="到價通知"><svg class="i" viewBox="0 0 24 24"><path d="M18 9a6 6 0 10-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9M10 20a2.2 2.2 0 004 0"/></svg></button>
+<button id="btnRefresh" aria-label="重新整理匯率"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.3M20 4v7h-7"/></svg></button>
+<button id="btnSet" aria-label="設定"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
+<div class="st" id="status" role="status"></div>
+<div class="cw"><ul id="cards" aria-label="六種貨幣"></ul></div>
+<div class="side"><div class="tr" id="trendSide"></div></div>
+<div class="quick" id="quick"></div>
+<div class="pad" id="pad" aria-label="數字鍵盤"></div>
+</div>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h2 id="dlgT"></h2><button id="dlgX">完成</button></div><input class="search" id="q" type="search" placeholder="搜尋國家、幣別、英文或代碼" aria-label="搜尋貨幣" autocomplete="off"><div class="db" id="dlgB"></div></dialog>
+<div id="toast" role="alert" hidden></div>
+<script src="currencies.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

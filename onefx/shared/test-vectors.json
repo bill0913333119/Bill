@@ -1,0 +1,5138 @@
+{
+ "rates": {
+  "USD": "1",
+  "TWD": "31.4275",
+  "JPY": "155.8123",
+  "CNY": "7.0312",
+  "SGD": "1.2874",
+  "EUR": "0.8523",
+  "VND": "26315.4471",
+  "KWD": "0.306891",
+  "LBP": "89500",
+  "KRW": "1449.23"
+ },
+ "bank": {
+  "USD": {
+   "buy": "31.375",
+   "sell": "31.475"
+  },
+  "JPY": {
+   "buy": "0.1996",
+   "sell": "0.2036"
+  },
+  "EUR": {
+   "buy": "36.62",
+   "sell": "37.02"
+  },
+  "CNY": {
+   "buy": "4.446",
+   "sell": "4.496"
+  },
+  "SGD": {
+   "buy": "24.29",
+   "sell": "24.47"
+  }
+ },
+ "conversions": [
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "837338226075880.58"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "VND",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "37430487"
+  },
+  {
+   "amount": "88.88",
+   "from": "SGD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "484"
+  },
+  {
+   "amount": "88.88",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "12.6959"
+  },
+  {
+   "amount": "100000",
+   "from": "CNY",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "2216013"
+  },
+  {
+   "amount": "10000",
+   "from": "USD",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "895000000.00"
+  },
+  {
+   "amount": "720222147.35",
+   "from": "USD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "18952967818837.3302"
+  },
+  {
+   "amount": "0.01",
+   "from": "LBP",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "10000",
+   "from": "JPY",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "429.0874"
+  },
+  {
+   "amount": "1000000",
+   "from": "SGD",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "24411604.784838"
+  },
+  {
+   "amount": "415821558.94",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "13253276.78"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "1268088999999.99"
+  },
+  {
+   "amount": "10000",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "403.16"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "KRW",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "17885853448727.77"
+  },
+  {
+   "amount": "88.88",
+   "from": "SGD",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "58.8414"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "120981.59"
+  },
+  {
+   "amount": "100",
+   "from": "USD",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "82.228003"
+  },
+  {
+   "amount": "100000",
+   "from": "CNY",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "2208251.473477"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "1",
+   "from": "CNY",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "22"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1287399999999.99"
+  },
+  {
+   "amount": "1000",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "36.92"
+  },
+  {
+   "amount": "1000",
+   "from": "LBP",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.01"
+  },
+  {
+   "amount": "10000",
+   "from": "VND",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "1"
+  },
+  {
+   "amount": "811165133.22",
+   "from": "SGD",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "538044814"
+  },
+  {
+   "amount": "88.88",
+   "from": "LBP",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "1"
+  },
+  {
+   "amount": "1",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.04"
+  },
+  {
+   "amount": "1000000",
+   "from": "JPY",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "5499.73"
+  },
+  {
+   "amount": "1000000",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "224111.97"
+  },
+  {
+   "amount": "100",
+   "from": "USD",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "8815750"
+  },
+  {
+   "amount": "1000000",
+   "from": "KWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "505935459.08"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "180351.7181"
+  },
+  {
+   "amount": "100",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "3.18"
+  },
+  {
+   "amount": "755267895.42",
+   "from": "KRW",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "13714325778.69"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "161129576008271.3980"
+  },
+  {
+   "amount": "100000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "14231.2113"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "15749.993650"
+  },
+  {
+   "amount": "100",
+   "from": "VND",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "0"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "37"
+  },
+  {
+   "amount": "0.01",
+   "from": "SGD",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1.51"
+  },
+  {
+   "amount": "693765147.11",
+   "from": "EUR",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "1161966309027.3752"
+  },
+  {
+   "amount": "1",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "1.27"
+  },
+  {
+   "amount": "0.01",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "0.0022"
+  },
+  {
+   "amount": "1",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "100",
+   "from": "TWD",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "142340.62"
+  },
+  {
+   "amount": "88.88",
+   "from": "TWD",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "249317.91"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "4496000.00"
+  },
+  {
+   "amount": "1000000",
+   "from": "KWD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "22567400.15"
+  },
+  {
+   "amount": "100000",
+   "from": "KWD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "325848.59"
+  },
+  {
+   "amount": "100000",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "4086.64"
+  },
+  {
+   "amount": "472156410.38",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "17410179030"
+  },
+  {
+   "amount": "1",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "5"
+  },
+  {
+   "amount": "1000",
+   "from": "TWD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "46113.4357"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "JPY",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "200995369914"
+  },
+  {
+   "amount": "100000",
+   "from": "SGD",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "2447000.00"
+  },
+  {
+   "amount": "854203883.50",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "26772438.95"
+  },
+  {
+   "amount": "1",
+   "from": "CNY",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "88.88",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "4"
+  },
+  {
+   "amount": "88.88",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "114.424112"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "SGD",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "653349262697.97"
+  },
+  {
+   "amount": "100",
+   "from": "SGD",
+   "to": "CNY",
+   "mode": "buy",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 6,
+   "expect": "546.333783"
+  },
+  {
+   "amount": "0.01",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "88.88",
+   "from": "TWD",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "2.3649"
+  },
+  {
+   "amount": "0.01",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "128218358.75",
+   "from": "SGD",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "30106279.6568"
+  },
+  {
+   "amount": "88.88",
+   "from": "JPY",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "51053"
+  },
+  {
+   "amount": "1000",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "31475.00"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "3143.70"
+  },
+  {
+   "amount": "1000000",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "6468.625894"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "4428560.0000"
+  },
+  {
+   "amount": "100000",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "128172.81"
+  },
+  {
+   "amount": "375567281.60",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "67969850.45"
+  },
+  {
+   "amount": "1000000",
+   "from": "KRW",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "18158226.8515"
+  },
+  {
+   "amount": "88.88",
+   "from": "USD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "2326790.6336"
+  },
+  {
+   "amount": "1000",
+   "from": "KRW",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "0.588105"
+  },
+  {
+   "amount": "100000",
+   "from": "KRW",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "58.8105"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "4957833107946.81"
+  },
+  {
+   "amount": "1000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "139.58"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "155267190667954"
+  },
+  {
+   "amount": "88.88",
+   "from": "KWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "45125.46"
+  },
+  {
+   "amount": "0.01",
+   "from": "LBP",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "10000",
+   "from": "JPY",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "5440067.02"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "16061.94"
+  },
+  {
+   "amount": "0.01",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "0.0022"
+  },
+  {
+   "amount": "88.88",
+   "from": "KWD",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "8965.32"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "KRW",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "61540876078001.424547"
+  },
+  {
+   "amount": "0.01",
+   "from": "TWD",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 6,
+   "expect": "132.447182"
+  },
+  {
+   "amount": "1000000",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "8184.52"
+  },
+  {
+   "amount": "88.88",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "16.02"
+  },
+  {
+   "amount": "881380991.41",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "107041841"
+  },
+  {
+   "amount": "667655489.79",
+   "from": "SGD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "3646434115.124629"
+  },
+  {
+   "amount": "88.88",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "436.542240"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "40964123776.946532"
+  },
+  {
+   "amount": "0.01",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 6,
+   "expect": "0.000409"
+  },
+  {
+   "amount": "821398499.98",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "958712767.15"
+  },
+  {
+   "amount": "1000",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "1167"
+  },
+  {
+   "amount": "100",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "0.0000"
+  },
+  {
+   "amount": "88.88",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "440.65"
+  },
+  {
+   "amount": "0.01",
+   "from": "SGD",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "1.2019"
+  },
+  {
+   "amount": "1",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "4.911591"
+  },
+  {
+   "amount": "0.01",
+   "from": "SGD",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "425158990.82",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "2088207224"
+  },
+  {
+   "amount": "319933821.41",
+   "from": "VND",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "11975.28"
+  },
+  {
+   "amount": "88.88",
+   "from": "KRW",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "9.56"
+  },
+  {
+   "amount": "100",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "115.85"
+  },
+  {
+   "amount": "88.88",
+   "from": "SGD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "461.42"
+  },
+  {
+   "amount": "1000000",
+   "from": "EUR",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "8233986"
+  },
+  {
+   "amount": "10000",
+   "from": "LBP",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "1"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "140090"
+  },
+  {
+   "amount": "1000000",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "157189378.76"
+  },
+  {
+   "amount": "1000000",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "4883465.61"
+  },
+  {
+   "amount": "0.01",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "EUR",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "354672808870"
+  },
+  {
+   "amount": "100",
+   "from": "LBP",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "0.0011"
+  },
+  {
+   "amount": "10000",
+   "from": "SGD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "7511.26"
+  },
+  {
+   "amount": "0.01",
+   "from": "CNY",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "0"
+  },
+  {
+   "amount": "0.01",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "1",
+   "from": "USD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "7.00"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "142844"
+  },
+  {
+   "amount": "1000",
+   "from": "CNY",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "3646091.63"
+  },
+  {
+   "amount": "100000",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "151287.290560"
+  },
+  {
+   "amount": "10000",
+   "from": "VND",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "0.01",
+   "from": "USD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "263.1545"
+  },
+  {
+   "amount": "0.01",
+   "from": "USD",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "0.01",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "0.313750"
+  },
+  {
+   "amount": "0.01",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "1.79"
+  },
+  {
+   "amount": "1000000",
+   "from": "VND",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1194.26"
+  },
+  {
+   "amount": "100000",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "3090437.50"
+  },
+  {
+   "amount": "10000",
+   "from": "CNY",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "44697.21"
+  },
+  {
+   "amount": "1000000",
+   "from": "TWD",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "26607.24"
+  },
+  {
+   "amount": "1000000",
+   "from": "KWD",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "102406066.00"
+  },
+  {
+   "amount": "1000000",
+   "from": "LBP",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "11538.354919"
+  },
+  {
+   "amount": "100000",
+   "from": "KWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "50771218.4456"
+  },
+  {
+   "amount": "0.01",
+   "from": "SGD",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.24"
+  },
+  {
+   "amount": "88.88",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "13422.62"
+  },
+  {
+   "amount": "0.01",
+   "from": "SGD",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "0.24"
+  },
+  {
+   "amount": "1000",
+   "from": "JPY",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "199.6000"
+  },
+  {
+   "amount": "100000",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "814.757923"
+  },
+  {
+   "amount": "1000000",
+   "from": "SGD",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "663298.7439"
+  },
+  {
+   "amount": "1000000",
+   "from": "JPY",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "203600.000000"
+  },
+  {
+   "amount": "10000",
+   "from": "SGD",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "695199627.16"
+  },
+  {
+   "amount": "1",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "0"
+  },
+  {
+   "amount": "88.88",
+   "from": "KRW",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "0.05"
+  },
+  {
+   "amount": "1000",
+   "from": "KWD",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "101948.10"
+  },
+  {
+   "amount": "1000",
+   "from": "KWD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "3258.49"
+  },
+  {
+   "amount": "10000",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "11732.9579"
+  },
+  {
+   "amount": "88.88",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "114.80"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "KRW",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "586047918.23"
+  },
+  {
+   "amount": "10000",
+   "from": "SGD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "1216933.8677"
+  },
+  {
+   "amount": "1000000",
+   "from": "USD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "7162080.66"
+  },
+  {
+   "amount": "1",
+   "from": "LBP",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.29"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "121447.866018"
+  },
+  {
+   "amount": "0.01",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "100000",
+   "from": "VND",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "4"
+  },
+  {
+   "amount": "564604422.42",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "103223845261.62"
+  },
+  {
+   "amount": "1",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "1000",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "36464.70"
+  },
+  {
+   "amount": "100000",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "632.17"
+  },
+  {
+   "amount": "1000",
+   "from": "LBP",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "LBP",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "14168592.18"
+  },
+  {
+   "amount": "100",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "149.02"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "223727627078"
+  },
+  {
+   "amount": "0.01",
+   "from": "SGD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "11.26"
+  },
+  {
+   "amount": "1000000",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "30307.69"
+  },
+  {
+   "amount": "630117649.15",
+   "from": "CNY",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "13986482514.714825"
+  },
+  {
+   "amount": "100",
+   "from": "SGD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "11921.32"
+  },
+  {
+   "amount": "88.88",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "8.032242"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "6468625893.57"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "27012425715.829011"
+  },
+  {
+   "amount": "88.88",
+   "from": "USD",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "7835438.60"
+  },
+  {
+   "amount": "291128319.33",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "2422301.83"
+  },
+  {
+   "amount": "100000",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "18118609.30"
+  },
+  {
+   "amount": "88.88",
+   "from": "VND",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.53"
+  },
+  {
+   "amount": "1000000",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "221619.62"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "31872509960"
+  },
+  {
+   "amount": "1000",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "31217.85"
+  },
+  {
+   "amount": "100",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "18"
+  },
+  {
+   "amount": "10000",
+   "from": "CNY",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "2061141.7681"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "36873753373225.02"
+  },
+  {
+   "amount": "0.01",
+   "from": "VND",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "847495408.87",
+   "from": "JPY",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "1669243.785783"
+  },
+  {
+   "amount": "1000",
+   "from": "VND",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "3350"
+  },
+  {
+   "amount": "100",
+   "from": "USD",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "82.6549"
+  },
+  {
+   "amount": "88.88",
+   "from": "LBP",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "100000",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "112199.08"
+  },
+  {
+   "amount": "1000",
+   "from": "CNY",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "206114.1768"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "141705.179283"
+  },
+  {
+   "amount": "88.88",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "10.790838"
+  },
+  {
+   "amount": "100",
+   "from": "LBP",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "10000",
+   "from": "JPY",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "20"
+  },
+  {
+   "amount": "100000",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "15526224.77"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "KWD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "3150955876842.2350"
+  },
+  {
+   "amount": "100000",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "819.275798"
+  },
+  {
+   "amount": "10000",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "15105.0100"
+  },
+  {
+   "amount": "1",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "0"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 6,
+   "expect": "119626.148028"
+  },
+  {
+   "amount": "88.88",
+   "from": "LBP",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "5010020040080.110220"
+  },
+  {
+   "amount": "100000",
+   "from": "JPY",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "4474.5161"
+  },
+  {
+   "amount": "1000",
+   "from": "VND",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "1.18"
+  },
+  {
+   "amount": "0.01",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "0.001837"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "JPY",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "166358595524870.25"
+  },
+  {
+   "amount": "0.01",
+   "from": "USD",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "895.00"
+  },
+  {
+   "amount": "1000000",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "1490179.81"
+  },
+  {
+   "amount": "100",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.82"
+  },
+  {
+   "amount": "1000",
+   "from": "LBP",
+   "to": "VND",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 0,
+   "expect": "294"
+  },
+  {
+   "amount": "1000",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "40.87"
+  },
+  {
+   "amount": "1000",
+   "from": "JPY",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "22.95"
+  },
+  {
+   "amount": "100",
+   "from": "TWD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "4611.34"
+  },
+  {
+   "amount": "0.01",
+   "from": "VND",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "0.0000"
+  },
+  {
+   "amount": "100000",
+   "from": "KRW",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "10751.39"
+  },
+  {
+   "amount": "100",
+   "from": "USD",
+   "to": "CNY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "680.80"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "183038287361.05"
+  },
+  {
+   "amount": "100000",
+   "from": "JPY",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "538.80"
+  },
+  {
+   "amount": "417361891.66",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "13090507516"
+  },
+  {
+   "amount": "10000",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "1558123.000000"
+  },
+  {
+   "amount": "209696552.38",
+   "from": "CNY",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "43221432274.102202"
+  },
+  {
+   "amount": "1000000",
+   "from": "VND",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "5920.944433"
+  },
+  {
+   "amount": "88.88",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "12.70"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "132.45"
+  },
+  {
+   "amount": "1",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "0.222420"
+  },
+  {
+   "amount": "88.88",
+   "from": "JPY",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "18"
+  },
+  {
+   "amount": "1",
+   "from": "SGD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.78"
+  },
+  {
+   "amount": "10000",
+   "from": "CNY",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "221466.716884"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "KRW",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "107513852183.5723"
+  },
+  {
+   "amount": "88.88",
+   "from": "KRW",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "0.0523"
+  },
+  {
+   "amount": "100",
+   "from": "KRW",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "0"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "183466933867733.64"
+  },
+  {
+   "amount": "10000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1417.05"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "EUR",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "8249677343658.253770"
+  },
+  {
+   "amount": "1",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "5.010020"
+  },
+  {
+   "amount": "527527170.68",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "116922045.63"
+  },
+  {
+   "amount": "100",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "495.78"
+  },
+  {
+   "amount": "1000",
+   "from": "EUR",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "360.0739"
+  },
+  {
+   "amount": "100",
+   "from": "TWD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "82477.82"
+  },
+  {
+   "amount": "1000",
+   "from": "CNY",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "121.409066"
+  },
+  {
+   "amount": "1000000",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1173295.79"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "157189378757513.4582"
+  },
+  {
+   "amount": "1000000",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "6468.625894"
+  },
+  {
+   "amount": "72192827.11",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "10231573"
+  },
+  {
+   "amount": "10000",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "15048.08"
+  },
+  {
+   "amount": "100",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "656488396.09",
+   "from": "SGD",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "510381923.82"
+  },
+  {
+   "amount": "778741377.58",
+   "from": "JPY",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1533824.48"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "SGD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "121693386773545.88"
+  },
+  {
+   "amount": "10000",
+   "from": "KRW",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "9"
+  },
+  {
+   "amount": "1000000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "140700.87"
+  },
+  {
+   "amount": "88.88",
+   "from": "VND",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "302.2848"
+  },
+  {
+   "amount": "1000",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "1510.500997"
+  },
+  {
+   "amount": "867166020.31",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "27252860103.2925"
+  },
+  {
+   "amount": "0.01",
+   "from": "JPY",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "0.0020"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "850216099405.7181"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "134.46"
+  },
+  {
+   "amount": "100000",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "18373.518594"
+  },
+  {
+   "amount": "987430943.95",
+   "from": "KRW",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 0,
+   "expect": "106162505"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "103.74"
+  },
+  {
+   "amount": "1000000",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "40964.123777"
+  },
+  {
+   "amount": "1000000",
+   "from": "VND",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1194.26"
+  },
+  {
+   "amount": "100000",
+   "from": "USD",
+   "to": "CNY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "705690.51"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "KRW",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "61540876078001.424547"
+  },
+  {
+   "amount": "100000",
+   "from": "USD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "697595.37"
+  },
+  {
+   "amount": "9955419.55",
+   "from": "LBP",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "17071.6108"
+  },
+  {
+   "amount": "100",
+   "from": "JPY",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "10000",
+   "from": "KRW",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "6.90"
+  },
+  {
+   "amount": "1",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "0.031873"
+  },
+  {
+   "amount": "1000",
+   "from": "SGD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "121693.386774"
+  },
+  {
+   "amount": "0.01",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "10000",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1417.05"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "100000",
+   "from": "KWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "50771218.445637"
+  },
+  {
+   "amount": "100000",
+   "from": "JPY",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "20189.070540"
+  },
+  {
+   "amount": "1000000",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "36744650.8470"
+  },
+  {
+   "amount": "1000",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "36321"
+  },
+  {
+   "amount": "603791725.48",
+   "from": "CNY",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "2684458011.484080"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "1502341907365"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 0,
+   "expect": "2"
+  },
+  {
+   "amount": "10000",
+   "from": "TWD",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "2224"
+  },
+  {
+   "amount": "100",
+   "from": "JPY",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "20.360000"
+  },
+  {
+   "amount": "10000",
+   "from": "VND",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "11.94"
+  },
+  {
+   "amount": "0.01",
+   "from": "JPY",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "189934594.16",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "34722686807.035279"
+  },
+  {
+   "amount": "0.01",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "VND",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "32387821.37"
+  },
+  {
+   "amount": "88.88",
+   "from": "SGD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "1816775.6239"
+  },
+  {
+   "amount": "10000",
+   "from": "CNY",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "127289794.0608"
+  },
+  {
+   "amount": "100",
+   "from": "CNY",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "348"
+  },
+  {
+   "amount": "1",
+   "from": "KRW",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 6,
+   "expect": "17.885853"
+  },
+  {
+   "amount": "10000",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "82.6251"
+  },
+  {
+   "amount": "0.01",
+   "from": "CNY",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "0.04"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "32499999999999.68"
+  },
+  {
+   "amount": "100000",
+   "from": "CNY",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "1268160779.07"
+  },
+  {
+   "amount": "100000",
+   "from": "KRW",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "21"
+  },
+  {
+   "amount": "88.88",
+   "from": "KWD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "2036.3356"
+  },
+  {
+   "amount": "1",
+   "from": "LBP",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "0.000011"
+  },
+  {
+   "amount": "0.01",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "88.88",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "114.80"
+  },
+  {
+   "amount": "1000",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "1126.77"
+  },
+  {
+   "amount": "1000",
+   "from": "SGD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1125702.97"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "JPY",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "574409080669492.11"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "8320392317.122925"
+  },
+  {
+   "amount": "100000",
+   "from": "KWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "50593101"
+  },
+  {
+   "amount": "88.88",
+   "from": "JPY",
+   "to": "CNY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "4"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "89186884249715180.04"
+  },
+  {
+   "amount": "726352070.59",
+   "from": "KRW",
+   "to": "VND",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "13189265671.83"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1291683820502.25"
+  },
+  {
+   "amount": "100",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "18.03"
+  },
+  {
+   "amount": "100",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "18071.49"
+  },
+  {
+   "amount": "10000",
+   "from": "KRW",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "617569.3299"
+  },
+  {
+   "amount": "0.01",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "SGD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "776759359950.28"
+  },
+  {
+   "amount": "1000000",
+   "from": "JPY",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "565792944"
+  },
+  {
+   "amount": "1000",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "31"
+  },
+  {
+   "amount": "100",
+   "from": "KWD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "321.54"
+  },
+  {
+   "amount": "0.01",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.05"
+  },
+  {
+   "amount": "694810351.04",
+   "from": "JPY",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "3730308.13"
+  },
+  {
+   "amount": "10000",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "15105"
+  },
+  {
+   "amount": "100000",
+   "from": "LBP",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "1.10"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "6264615384.6153"
+  },
+  {
+   "amount": "100000",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "151287.290560"
+  },
+  {
+   "amount": "100000",
+   "from": "VND",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.61"
+  },
+  {
+   "amount": "88.88",
+   "from": "TWD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "100",
+   "from": "CNY",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "14.222323"
+  },
+  {
+   "amount": "959220910.47",
+   "from": "LBP",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "9099.91"
+  },
+  {
+   "amount": "1000",
+   "from": "SGD",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "657.01"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "30661584612.3166"
+  },
+  {
+   "amount": "100",
+   "from": "CNY",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "20611.42"
+  },
+  {
+   "amount": "1000",
+   "from": "SGD",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "658.255637"
+  },
+  {
+   "amount": "88.88",
+   "from": "SGD",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "10155.13"
+  },
+  {
+   "amount": "100000",
+   "from": "TWD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "4611343.57"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "CNY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "721.09"
+  },
+  {
+   "amount": "0.01",
+   "from": "KWD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "47"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "VND",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "48921836.48"
+  },
+  {
+   "amount": "884305320.77",
+   "from": "KWD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "4161341501220.97"
+  },
+  {
+   "amount": "10000",
+   "from": "SGD",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "242900.00"
+  },
+  {
+   "amount": "347329199.09",
+   "from": "JPY",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "70468724.52"
+  },
+  {
+   "amount": "533509747.23",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "4408127.2697"
+  },
+  {
+   "amount": "905103520.40",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "1346652373.6718"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "182.81"
+  },
+  {
+   "amount": "0.01",
+   "from": "JPY",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "10000",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "63.2171"
+  },
+  {
+   "amount": "0.01",
+   "from": "VND",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 6,
+   "expect": "0.000542"
+  },
+  {
+   "amount": "88.88",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 6,
+   "expect": "438.611222"
+  },
+  {
+   "amount": "10000",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "309560.88"
+  },
+  {
+   "amount": "965653815.15",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "1458621051"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "EUR",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 6,
+   "expect": "36464699999999.635353"
+  },
+  {
+   "amount": "413287163.76",
+   "from": "KWD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "9326816802.19"
+  },
+  {
+   "amount": "523119648.60",
+   "from": "KWD",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "11943298524.7951"
+  },
+  {
+   "amount": "0.01",
+   "from": "CNY",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "10000",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "404.12"
+  },
+  {
+   "amount": "28706042.19",
+   "from": "SGD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "586773601601.1443"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "TWD",
+   "to": "USD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "31761003980.885738"
+  },
+  {
+   "amount": "1000000",
+   "from": "TWD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "45947510.32"
+  },
+  {
+   "amount": "88.88",
+   "from": "TWD",
+   "to": "JPY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "440.6522"
+  },
+  {
+   "amount": "100",
+   "from": "KRW",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "6175.693299"
+  },
+  {
+   "amount": "928213577.75",
+   "from": "CNY",
+   "to": "KWD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "40513766.226146"
+  },
+  {
+   "amount": "10000",
+   "from": "VND",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "0.380005"
+  },
+  {
+   "amount": "1000",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "6.4686"
+  },
+  {
+   "amount": "100",
+   "from": "USD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "2538855.6297"
+  },
+  {
+   "amount": "1",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 6,
+   "expect": "0.008217"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "KWD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "4132050141581"
+  },
+  {
+   "amount": "10000",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "408.66"
+  },
+  {
+   "amount": "0.01",
+   "from": "JPY",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "1.69"
+  },
+  {
+   "amount": "100000",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "641.80"
+  },
+  {
+   "amount": "0.01",
+   "from": "SGD",
+   "to": "TWD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "415858312.65",
+   "from": "SGD",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "8500464057508.42"
+  },
+  {
+   "amount": "1",
+   "from": "JPY",
+   "to": "CNY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "1000000",
+   "from": "LBP",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 4,
+   "expect": "78.5609"
+  },
+  {
+   "amount": "1",
+   "from": "EUR",
+   "to": "LBP",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "0.00"
+  },
+  {
+   "amount": "1000",
+   "from": "TWD",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "37"
+  },
+  {
+   "amount": "1000000",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "1291684"
+  },
+  {
+   "amount": "1000",
+   "from": "KRW",
+   "to": "SGD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 6,
+   "expect": "0.000000"
+  },
+  {
+   "amount": "309540723.10",
+   "from": "TWD",
+   "to": "EUR",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "8394608.49"
+  },
+  {
+   "amount": "100",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "129.1684"
+  },
+  {
+   "amount": "646173099.71",
+   "from": "SGD",
+   "to": "CNY",
+   "mode": "buy",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "3477308012.39"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "JPY",
+   "to": "SGD",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 4,
+   "expect": "8188624919.7323"
+  },
+  {
+   "amount": "0.01",
+   "from": "KWD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "0"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "182825074799097.87"
+  },
+  {
+   "amount": "1",
+   "from": "JPY",
+   "to": "USD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "0.01"
+  },
+  {
+   "amount": "646615133.38",
+   "from": "EUR",
+   "to": "USD",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "756016599.36"
+  },
+  {
+   "amount": "1",
+   "from": "KRW",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 0,
+   "expect": "0"
+  },
+  {
+   "amount": "88.88",
+   "from": "JPY",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 2,
+   "expect": "0.48"
+  },
+  {
+   "amount": "100",
+   "from": "USD",
+   "to": "EUR",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "84"
+  },
+  {
+   "amount": "100000",
+   "from": "JPY",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "930112.71"
+  },
+  {
+   "amount": "100000",
+   "from": "USD",
+   "to": "JPY",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 0,
+   "expect": "15227345"
+  },
+  {
+   "amount": "1",
+   "from": "USD",
+   "to": "KRW",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 6,
+   "expect": "1427.491550"
+  },
+  {
+   "amount": "1",
+   "from": "JPY",
+   "to": "EUR",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "0.01"
+  },
+  {
+   "amount": "88.88",
+   "from": "SGD",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 6,
+   "expect": "2142.270196"
+  },
+  {
+   "amount": "1000",
+   "from": "USD",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": null,
+   "places": 0,
+   "expect": "1328"
+  },
+  {
+   "amount": "88.88",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "2755.54"
+  },
+  {
+   "amount": "1000",
+   "from": "EUR",
+   "to": "CNY",
+   "mode": "market",
+   "custom": {},
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 4,
+   "expect": "8125.9322"
+  },
+  {
+   "amount": "248979411.14",
+   "from": "USD",
+   "to": "TWD",
+   "mode": "sell",
+   "custom": {},
+   "fee": {
+    "percent": "0.05",
+    "fixedTWD": "100",
+    "spread": "0.3"
+   },
+   "places": 2,
+   "expect": "7809210426.49"
+  },
+  {
+   "amount": "88.88",
+   "from": "EUR",
+   "to": "JPY",
+   "mode": "buy",
+   "custom": {},
+   "fee": null,
+   "places": 2,
+   "expect": "16306.54"
+  },
+  {
+   "amount": "999999999999.99",
+   "from": "EUR",
+   "to": "SGD",
+   "mode": "sell",
+   "custom": {},
+   "fee": null,
+   "places": 0,
+   "expect": "1512872905599"
+  },
+  {
+   "amount": "100",
+   "from": "LBP",
+   "to": "VND",
+   "mode": "market",
+   "custom": {},
+   "fee": null,
+   "places": 4,
+   "expect": "29.4027"
+  },
+  {
+   "amount": "287483188.50",
+   "from": "KWD",
+   "to": "USD",
+   "mode": "market",
+   "custom": {
+    "USD": "32.5"
+   },
+   "fee": {
+    "percent": "1.5",
+    "fixedTWD": "0",
+    "spread": "0"
+   },
+   "places": 2,
+   "expect": "892259139.66"
+  }
+ ],
+ "expressions": [
+  {
+   "expr": "1000+500",
+   "expect": "1500"
+  },
+  {
+   "expr": "100+50*2",
+   "expect": "200"
+  },
+  {
+   "expr": "0.1+0.2",
+   "expect": "0.3"
+  },
+  {
+   "expr": "100/8",
+   "expect": "12.5"
+  },
+  {
+   "expr": "10-20",
+   "expect": "-10"
+  },
+  {
+   "expr": "-10+4",
+   "expect": "-6"
+  },
+  {
+   "expr": "5*",
+   "expect": "5"
+  },
+  {
+   "expr": "1+2-",
+   "expect": "3"
+  },
+  {
+   "expr": "9/0",
+   "expect": null
+  },
+  {
+   "expr": "100-10*5+20/4",
+   "expect": "55"
+  },
+  {
+   "expr": "1.1*1.1",
+   "expect": "1.21"
+  },
+  {
+   "expr": "2/3*3",
+   "expect": "2"
+  },
+  {
+   "expr": "999999999999999*2",
+   "expect": "1999999999999998"
+  },
+  {
+   "expr": "8/2/2",
+   "expect": "2"
+  },
+  {
+   "expr": "10-3-2",
+   "expect": "5"
+  },
+  {
+   "expr": "0",
+   "expect": "0"
+  },
+  {
+   "expr": "12.",
+   "expect": "12"
+  }
+ ],
+ "keypresses": [
+  {
+   "keys": [
+    "1",
+    "000"
+   ],
+   "expr": "1000"
+  },
+  {
+   "keys": [
+    "0",
+    "00",
+    "5"
+   ],
+   "expr": "5"
+  },
+  {
+   "keys": [
+    "5",
+    "00",
+    "DEL"
+   ],
+   "expr": "50"
+  },
+  {
+   "keys": [
+    ".",
+    "5"
+   ],
+   "expr": "0.5"
+  },
+  {
+   "keys": [
+    "1",
+    ".",
+    "2",
+    ".",
+    "3"
+   ],
+   "expr": "1.23"
+  },
+  {
+   "keys": [
+    "1",
+    "0",
+    "+",
+    "-",
+    "5"
+   ],
+   "expr": "10-5"
+  },
+  {
+   "keys": [
+    "1",
+    "0",
+    "+",
+    "5",
+    "="
+   ],
+   "expr": "15"
+  },
+  {
+   "keys": [
+    "1",
+    "0",
+    "+",
+    "5",
+    "=",
+    "7"
+   ],
+   "expr": "7"
+  },
+  {
+   "keys": [
+    "1",
+    "0",
+    "+",
+    "5",
+    "=",
+    "+",
+    "1"
+   ],
+   "expr": "15+1"
+  },
+  {
+   "keys": [
+    "1",
+    "2",
+    "3",
+    "AC"
+   ],
+   "expr": "0"
+  },
+  {
+   "keys": [
+    "9",
+    "+",
+    "00"
+   ],
+   "expr": "9+0"
+  },
+  {
+   "keys": [
+    "9",
+    "+",
+    "0",
+    "0",
+    "7"
+   ],
+   "expr": "9+7"
+  },
+  {
+   "keys": [
+    "5",
+    "DEL"
+   ],
+   "expr": "0"
+  },
+  {
+   "keys": [
+    "1",
+    ".",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "expr": "1.12345678"
+  },
+  {
+   "keys": [
+    "1",
+    "000",
+    "000",
+    "000",
+    "000",
+    "000",
+    "000"
+   ],
+   "expr": "100000000000000"
+  },
+  {
+   "keys": [
+    "3",
+    "-",
+    "5",
+    "=",
+    "DEL"
+   ],
+   "expr": "0"
+  },
+  {
+   "keys": [
+    "5",
+    ".",
+    "+",
+    "1"
+   ],
+   "expr": "5+1"
+  }
+ ]
+}
